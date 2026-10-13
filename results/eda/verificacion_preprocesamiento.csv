@@ -1,0 +1,4 @@
+Conjunto,Imagenes,Clases,Muestras_validas,Estado
+train,30869,43,43,Correcto
+val,8340,43,43,Correcto
+test,12630,43,43,Correcto

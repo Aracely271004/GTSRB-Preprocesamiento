@@ -1,0 +1,34 @@
+
+# ==========================================
+# PROYECTO GTSRB - VISION COMPUTACIONAL
+# ==========================================
+
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Cache de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos temporales de Jupyter
+.ipynb_checkpoints/
+
+# Configuracion local de VS Code
+.vscode/
+
+# Dataset original descargado
+data/raw/
+data/extracted/
+
+# Imagenes procesadas y manifiestos generados
+data/processed/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
