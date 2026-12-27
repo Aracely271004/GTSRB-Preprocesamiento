@@ -1,0 +1,89 @@
+# Plan de trabajo — Tercera unidad
+
+## Fase 1. Organización
+
+- [x] Revisión de antecedentes científicos.
+- [x] Incorporación de la segunda unidad.
+- [x] Creación de la rama unidad-03.
+- [x] Consolidación de la documentación técnica.
+
+## Fase 2. Recuperación de modelos
+
+- [ ] Reconstruir el entorno de Google Colab.
+- [ ] Recuperar la separación original del dataset GTSRB.
+- [ ] Reentrenar CNN personalizada.
+- [ ] Reentrenar ResNet18.
+- [ ] Reentrenar MobileNetV2.
+- [ ] Guardar checkpoints en Google Drive.
+- [ ] Exportar métricas y configuraciones.
+
+Criterio de aceptación:
+Los tres modelos pueden cargarse y evaluarse sin repetir
+el entrenamiento.
+
+## Fase 3. Evaluación de robustez
+
+- [ ] Evaluar imágenes originales.
+- [ ] Simular lluvia, neblina y oscuridad.
+- [ ] Simular desenfoque y oclusión parcial.
+- [ ] Establecer niveles de severidad.
+- [ ] Comparar el rendimiento de las arquitecturas.
+
+Criterio de aceptación:
+Identificar cuantitativamente cómo afectan las degradaciones
+a los modelos previamente entrenados.
+
+## Fase 4. Adaptación al Perú
+
+- [ ] Revisar datasets peruanos disponibles.
+- [ ] Verificar clases mediante el manual oficial del MTC.
+- [ ] Registrar fuentes y licencias.
+- [ ] Construir un dataset experimental.
+- [ ] Realizar Transfer Learning.
+- [ ] Evaluar sobre imágenes reales independientes.
+
+Criterio de aceptación:
+Modelo adaptado a un conjunto definido de señales peruanas,
+con resultados reales y limitaciones documentadas.
+
+## Fase 5. Detección, restauración y deterioro
+
+- [ ] Entrenar YOLO para detectar señales.
+- [ ] Evaluar métodos básicos de restauración.
+- [ ] Experimentar con autoencoders y GAN.
+- [ ] Comparar clasificación con y sin restauración.
+- [ ] Evaluar el deterioro físico.
+- [ ] Experimentar con Transformers si los recursos lo permiten.
+- [ ] Evaluar Stable Diffusion para aumentación de datos.
+
+Criterio de aceptación:
+Seleccionar las técnicas que proporcionan mejoras medibles,
+sin incrementar innecesariamente la complejidad.
+
+## Fase 6. Aplicación móvil
+
+- [ ] Seleccionar los modelos definitivos.
+- [ ] Exportar y verificar modelos móviles.
+- [ ] Crear proyecto Flutter.
+- [ ] Integrar cámara e inferencia local.
+- [ ] Implementar alertas de voz.
+- [ ] Implementar registro de inspecciones.
+- [ ] Realizar pruebas en Android físico.
+- [ ] Verificar funcionamiento en modo avión.
+
+Criterio de aceptación:
+Prototipo funcional con procesamiento local y resultados
+reproducibles en el dispositivo evaluado.
+
+## Fase 7. Artículo científico
+
+- [ ] Introducción y problema.
+- [ ] Trabajos relacionados.
+- [ ] Materiales y métodos.
+- [ ] Arquitectura propuesta.
+- [ ] Resultados experimentales.
+- [ ] Discusión y limitaciones.
+- [ ] Conclusiones.
+- [ ] Referencias bibliográficas.
+- [ ] Compilación del artículo PDF.
+- [ ] Verificación final del repositorio.
