@@ -153,3 +153,32 @@ La ejecución completa puede tardar varios minutos.
   Traffic Sign Recognition.
 - Documentación oficial de OpenCV.
 - Documentación oficial de scikit-learn.
+
+## 12. Segunda unidad: entrenamiento y clasificación
+
+Se entrenaron tres arquitecturas de aprendizaje profundo
+utilizando Google Colab con aceleración GPU:
+
+- CNN personalizada.
+- ResNet18.
+- MobileNetV2.
+
+### Resultados sobre el conjunto independiente de prueba
+
+| Arquitectura | Parámetros | Accuracy | F1-macro |
+|---|---:|---:|---:|
+| CNN personalizada | 99 243 | 95,68 % | 93,98 % |
+| ResNet18 | 11 190 891 | 98,12 % | 97,53 % |
+| MobileNetV2 | 2 278 955 | 95,59 % | 93,10 % |
+
+ResNet18 obtuvo el mejor rendimiento general.
+La CNN personalizada destacó por su reducido número
+de parámetros.
+
+Se utilizaron 12 630 imágenes independientes de prueba
+y se realizaron análisis estadísticos mediante bootstrap
+pareado y la prueba de McNemar con corrección de Holm.
+
+### Notebook
+
+[02 - Entrenamiento y clasificación GTSRB](notebooks/02_Entrenamiento_Clasificacion_GTSRB.ipynb)
