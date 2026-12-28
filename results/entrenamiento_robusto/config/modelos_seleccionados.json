@@ -1,0 +1,29 @@
+{
+  "CNNPersonalizada": {
+    "run_id": "e83054c85a9b571a",
+    "modelo": "CNNPersonalizada",
+    "epoch": 7,
+    "score": 0.8746357890314719,
+    "sha256": "c635fef863dff9f9810a0818f29e00ac15a1e9507e73d46cced2897655159179",
+    "parameters": 99243,
+    "epochs_executed": 11
+  },
+  "ResNet18": {
+    "run_id": "e83054c85a9b571a",
+    "modelo": "ResNet18",
+    "epoch": 11,
+    "score": 0.9520303722103576,
+    "sha256": "10f80dda722a30d22c44d6c8095f74d33390581f61f1f803af3dfb37f2d8d7f3",
+    "parameters": 11190891,
+    "epochs_executed": 12
+  },
+  "MobileNetV2": {
+    "run_id": "e83054c85a9b571a",
+    "modelo": "MobileNetV2",
+    "epoch": 11,
+    "score": 0.9039064864879596,
+    "sha256": "7662b6997ec304a32323d51f0b933b274c866b8a661a4d395c9a7642e7a72428",
+    "parameters": 2278955,
+    "epochs_executed": 12
+  }
+}

@@ -54,8 +54,8 @@ con resultados reales y limitaciones documentadas.
 - [ ] Experimentar con GAN si aporta mejoras medibles.
 - [x] Comparar clasificación con y sin restauración.
 - [x] Evaluar deterioro superficial simulado.
-- [ ] Entrenar clasificadores robustos ante degradaciones.
-- [ ] Comparar entrenamiento robusto frente a restauración.
+- [x] Entrenar clasificadores robustos ante degradaciones.
+- [x] Comparar entrenamiento robusto frente a restauración.
 - [ ] Evaluar calibración, incertidumbre y abstención.
 - [ ] Evaluar el deterioro físico.
 - [ ] Experimentar con Transformers si los recursos lo permiten.

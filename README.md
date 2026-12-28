@@ -302,3 +302,90 @@ experimento de robustez.
 
 El respaldo completo se conserva en Google Drive bajo
 el nombre restauracion_36353ad64cf88cd4.zip.
+
+## 15. Tercera unidad: entrenamiento robusto
+
+Se realizó el ajuste fino de los tres clasificadores
+originales mediante degradaciones visuales simuladas.
+
+Durante el entrenamiento se utilizaron probabilidades
+del 35 % para imágenes originales y del 65 % para
+imágenes degradadas.
+
+La selección de checkpoints se realizó exclusivamente
+mediante las métricas de validación.
+
+### Comparación de estrategias
+
+| Modelo | Sin restaurar | Clásica | Autoencoder | Robusto |
+|---|---:|---:|---:|---:|
+| CNN personalizada | 70,28 % | 71,22 % | 72,17 % | 81,42 % |
+| MobileNetV2 | 74,61 % | 74,41 % | 75,78 % | 85,68 % |
+| ResNet18 | 80,98 % | 79,73 % | 81,58 % | 92,84 % |
+
+Los valores corresponden al F1-macro promedio sobre
+las 27 condiciones degradadas de prueba.
+
+### Rendimiento sobre imágenes originales
+
+| Modelo | F1-macro original | F1-macro robusto |
+|---|---:|---:|
+| CNN personalizada | 93,98 % | 96,24 % |
+| MobileNetV2 | 92,52 % | 94,31 % |
+| ResNet18 | 97,53 % | 98,49 % |
+
+El entrenamiento robusto mejoró el rendimiento sobre
+imágenes originales y degradadas.
+
+### Validación estadística
+
+| Modelo | Incremento accuracy (pp) | IC 95 % |
+|---|---:|---|
+| CNN personalizada | 10,0827 | [9,9026; 10,2554] |
+| MobileNetV2 | 10,8674 | [10,6313; 11,0985] |
+| ResNet18 | 11,3621 | [11,1829; 11,5347] |
+
+Se aplicó bootstrap pareado estratificado por clase
+con 1 000 repeticiones.
+
+### Reproducibilidad
+
+- Identificador experimental: e83054c85a9b571a.
+- Semilla: 42.
+- GPU: NVIDIA Tesla T4.
+- Optimizador: AdamW.
+- Learning rate: 0,0003.
+- Batch size: 64.
+- Mejor época CNN personalizada: 7.
+- Mejor época MobileNetV2: 11.
+- Mejor época ResNet18: 11.
+- Evaluaciones nuevas: 168.
+- Registros comparativos: 672.
+- Inferencias nuevas: 1 761 480.
+
+Se verificaron 191 archivos mediante SHA-256 y se
+recalcularon las métricas de clasificación, matrices de
+confusión e intervalos de confianza.
+
+### Limitaciones
+
+Las degradaciones fueron simuladas sobre recortes de GTSRB.
+
+La oclusión severa continúa representando una limitación,
+incluso después del entrenamiento robusto.
+
+No se incluyó un grupo de control con ajuste fino
+exclusivamente sobre imágenes limpias.
+
+Se requiere validación externa, calibración de confianza
+y evaluación de rendimiento en dispositivos móviles.
+
+### Recursos
+
+- [Notebook de entrenamiento robusto](notebooks/05_Entrenamiento_Robusto_GTSRB.ipynb)
+- [Configuración experimental](results/entrenamiento_robusto/config/)
+- [Resultados cuantitativos](results/entrenamiento_robusto/results/)
+- [Figuras experimentales](results/entrenamiento_robusto/figures/)
+
+El respaldo completo se conserva en Google Drive bajo
+el nombre entrenamiento_robusto_e83054c85a9b571a.zip.

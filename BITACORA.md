@@ -134,3 +134,50 @@ Desarrollar el notebook 04_Restauracion_Imagenes_GTSRB.ipynb.
 Desarrollar el notebook 05_Entrenamiento_Robusto_GTSRB.ipynb
 y comparar el reconocimiento directo de imágenes degradadas
 frente a la restauración previa a la clasificación.
+
+### Experimento 03: entrenamiento robusto
+
+- Identificador: e83054c85a9b571a.
+- Ajuste fino de CNN personalizada, MobileNetV2 y ResNet18.
+- Aumentación dinámica mediante nueve familias de degradación.
+- Conservación de las particiones originales de GTSRB.
+- Selección de checkpoints mediante validación.
+- 168 nuevas evaluaciones modelo-condición.
+- 672 registros comparativos entre cuatro estrategias.
+- 1 761 480 nuevas inferencias.
+- Bootstrap pareado estratificado con 1 000 repeticiones.
+- Auditoría independiente de 191 archivos mediante SHA-256.
+- Recalculo de 7 224 registros de métricas por clase.
+- Verificación de 37 254 registros de matrices de confusión.
+- Reproducción de seis intervalos de confianza.
+- Incorporación del notebook y 21 archivos científicos.
+
+### Resultados principales del entrenamiento robusto
+
+- CNN personalizada: F1-macro degradado de 81,42 %.
+- MobileNetV2: F1-macro degradado de 85,68 %.
+- ResNet18: F1-macro degradado de 92,84 %.
+- ResNet18 obtuvo un F1-macro original de 98,49 %.
+- ResNet18 alcanzó 90,13 % ante deterioro superficial severo.
+- Reducción del error de alta confianza de ResNet18
+  de 6,05 % a 0,57 %.
+- Se corrigieron 124 061 predicciones y se introdujeron
+  13 873 nuevos errores acumulados.
+
+### Decisiones técnicas
+
+- Priorizar el entrenamiento robusto como estrategia principal.
+- Conservar la restauración como alternativa complementaria.
+- Mantener las tres arquitecturas como candidatas móviles.
+- No seleccionar definitivamente el modelo sin evaluar
+  latencia, tamaño y rendimiento en Android.
+- Incorporar mecanismos de calibración y abstención.
+- Validar posteriormente sobre señales de tránsito locales.
+- Conservar checkpoints y respaldos completos en Drive.
+
+### Próximas actividades
+
+- Evaluación de calibración, incertidumbre y abstención.
+- Detección de señales en escenas completas.
+- Adaptación experimental a señales de tránsito peruanas.
+- Exportación e integración de modelos móviles.
