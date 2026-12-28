@@ -182,3 +182,56 @@ pareado y la prueba de McNemar con corrección de Holm.
 ### Notebook
 
 [02 - Entrenamiento y clasificación GTSRB](notebooks/02_Entrenamiento_Clasificacion_GTSRB.ipynb)
+
+## 13. Tercera unidad: evaluación de robustez
+
+Se evaluaron tres arquitecturas sobre imágenes de GTSRB
+sometidas a nueve tipos de degradaciones visuales con tres
+niveles de severidad y un grupo de control.
+
+El protocolo comprendió 168 evaluaciones modelo-condición
+y 1 761 480 inferencias sobre validación y prueba.
+
+### Resultados sobre imágenes degradadas de prueba
+
+| Modelo | F1-macro original | F1-macro medio degradado | Caída media (pp) |
+|---|---:|---:|---:|
+| CNN personalizada | 93,98 % | 70,28 % | 23,69 |
+| ResNet18 | 97,53 % | 80,98 % | 16,55 |
+| MobileNetV2 | 92,52 % | 74,61 % | 17,90 |
+
+ResNet18 presentó el mayor rendimiento promedio bajo
+el protocolo de degradaciones simuladas.
+
+Las oclusiones severas y el deterioro superficial fueron
+las condiciones más perjudiciales para el reconocimiento.
+
+También se identificaron predicciones incorrectas con
+confianza elevada, lo que evidencia la necesidad de
+evaluar mecanismos de incertidumbre y abstención.
+
+### Reproducibilidad
+
+- CNN personalizada: checkpoint histórico, época 38.
+- ResNet18: checkpoint histórico, época 13.
+- MobileNetV2: nuevo entrenamiento, mejor época 19.
+- Semilla experimental: 42.
+- Identificador del experimento: 86ac3203dc644da7.
+- Bootstrap pareado: 1 000 repeticiones.
+
+Se verificó independientemente la coherencia de las métricas,
+matrices de confusión e intervalos de confianza mediante
+las predicciones individuales almacenadas.
+
+Las degradaciones son simuladas sobre recortes de 48 x 48.
+Los resultados no constituyen una validación en carreteras reales.
+
+### Recursos
+
+- [Notebook de robustez](notebooks/03_Evaluacion_Robustez_GTSRB.ipynb)
+- [Configuración experimental](results/robustez/config/)
+- [Resultados cuantitativos](results/robustez/results/)
+- [Figuras experimentales](results/robustez/figures/)
+
+El respaldo completo de predicciones individuales se conserva
+en Google Drive bajo el nombre robustez_86ac3203dc644da7.zip.

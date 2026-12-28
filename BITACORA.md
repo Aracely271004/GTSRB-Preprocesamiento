@@ -48,3 +48,47 @@
 - Recuperar los modelos mediante reentrenamiento.
 - Guardar pesos y configuraciones.
 - Evaluar el rendimiento bajo condiciones adversas.
+
+## 28 de diciembre de 2026
+
+### Consolidación de modelos
+
+- Recuperación de los checkpoints históricos de CNN y ResNet18.
+- Reproducción de sus métricas en el conjunto oficial de prueba.
+- Reentrenamiento independiente de MobileNetV2.
+- Consolidación de pesos, configuraciones y resultados.
+- Separación de archivos científicos y archivos internos.
+
+### Experimento 01: evaluación de robustez
+
+- Identificador: 86ac3203dc644da7.
+- GPU: NVIDIA Tesla T4.
+- Nueve degradaciones y tres niveles de severidad.
+- 168 evaluaciones modelo-condición.
+- 1 761 480 inferencias del protocolo experimental.
+- Bootstrap pareado con 1 000 repeticiones.
+- Auditoría independiente de 186 archivos mediante SHA-256.
+- Recalculo de métricas, matrices de confusión e intervalos.
+- Incorporación del notebook y 16 archivos científicos.
+
+### Resultados principales
+
+- CNN personalizada: F1-macro degradado de 70,28 %.
+- ResNet18: F1-macro degradado de 80,98 %.
+- MobileNetV2: F1-macro degradado de 74,61 %.
+- ResNet18 obtuvo la mejor robustez promedio.
+- La oclusión y el deterioro superficial fueron las
+  degradaciones más perjudiciales.
+- Se identificaron errores con confianza softmax elevada.
+
+### Decisiones
+
+- Conservar las tres arquitecturas para los siguientes experimentos.
+- Evaluar restauración tradicional y neuronal.
+- Incorporar mecanismos de gestión de incertidumbre.
+- Mantener los archivos de recuperación fuera del repositorio.
+- Seleccionar los modelos móviles después de la evaluación integral.
+
+### Siguiente actividad
+
+Desarrollar el notebook 04_Restauracion_Imagenes_GTSRB.ipynb.

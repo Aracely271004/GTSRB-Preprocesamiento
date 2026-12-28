@@ -9,13 +9,13 @@
 
 ## Fase 2. Recuperación de modelos
 
-- [ ] Reconstruir el entorno de Google Colab.
-- [ ] Recuperar la separación original del dataset GTSRB.
-- [ ] Reentrenar CNN personalizada.
-- [ ] Reentrenar ResNet18.
-- [ ] Reentrenar MobileNetV2.
-- [ ] Guardar checkpoints en Google Drive.
-- [ ] Exportar métricas y configuraciones.
+- [x] Reconstruir el entorno de Google Colab.
+- [x] Recuperar la separación original del dataset GTSRB.
+- [x] Recuperar y verificar CNN personalizada.
+- [x] Recuperar y verificar ResNet18.
+- [x] Reentrenar MobileNetV2.
+- [x] Guardar checkpoints en Google Drive.
+- [x] Exportar métricas y configuraciones.
 
 Criterio de aceptación:
 Los tres modelos pueden cargarse y evaluarse sin repetir
@@ -23,11 +23,11 @@ el entrenamiento.
 
 ## Fase 3. Evaluación de robustez
 
-- [ ] Evaluar imágenes originales.
-- [ ] Simular lluvia, neblina y oscuridad.
-- [ ] Simular desenfoque y oclusión parcial.
-- [ ] Establecer niveles de severidad.
-- [ ] Comparar el rendimiento de las arquitecturas.
+- [x] Evaluar imágenes originales.
+- [x] Simular lluvia, neblina y oscuridad.
+- [x] Simular desenfoque y oclusión parcial.
+- [x] Establecer niveles de severidad.
+- [x] Comparar el rendimiento de las arquitecturas.
 
 Criterio de aceptación:
 Identificar cuantitativamente cómo afectan las degradaciones

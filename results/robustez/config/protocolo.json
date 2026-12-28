@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "semilla": 42,
+  "batch": 64,
+  "splits": [
+    "val",
+    "test"
+  ],
+  "degradaciones": {
+    "desenfoque_movimiento": [
+      3,
+      7,
+      11
+    ],
+    "desenfoque_gaussiano": [
+      0.7,
+      1.5,
+      2.5
+    ],
+    "baja_iluminacion": [
+      1.4,
+      2.0,
+      3.0
+    ],
+    "sobreexposicion": [
+      1.25,
+      1.65,
+      2.2
+    ],
+    "niebla": [
+      0.15,
+      0.35,
+      0.55
+    ],
+    "lluvia": [
+      0.18,
+      0.35,
+      0.55
+    ],
+    "oclusion": [
+      0.1,
+      0.25,
+      0.4
+    ],
+    "deterioro_superficial": [
+      0.15,
+      0.35,
+      0.55
+    ],
+    "baja_resolucion": [
+      32,
+      24,
+      12
+    ]
+  },
+  "umbral_confianza_descriptivo": 0.9,
+  "entorno": {
+    "python": "3.13.18",
+    "sistema": "Linux",
+    "pytorch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "cuda": "13.0",
+    "opencv": "4.14.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.16.3",
+    "gpu": "Tesla T4",
+    "memoria_gpu_gib": 14.56,
+    "dispositivo": "cuda:0",
+    "precision": "AMP FP16",
+    "semilla": 42
+  },
+  "zip_sha256": {
+    "GTSRB_Final_Training_Images.zip": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c",
+    "GTSRB_Final_Test_Images.zip": "48ba6fab7e877eb64eaf8de99035b0aaecfbc279bee23e35deca4ac1d0a837fa",
+    "GTSRB_Final_Test_GT.zip": "f94e5a7614d75845c74c04ddb26b8796b9e483f43541dd95dd5b726504e16d6d"
+  },
+  "base_inventory_sha256": "84e40ddf3bf7c26784c377dae221fa8551f1122469ba8352d0068b99d1b7a9bb",
+  "pipeline": "ROI_48_RGB_corruption_before_normalization"
+}
