@@ -1,0 +1,2 @@
+split,tipo,modelo,degradacion,severidad,concordancia_FP32,concordancia_FP16,diferencia_confianza_FP16,compatible
+val,robusto,CNNPersonalizada,baja_iluminacion,3,0.9924460431654676,1.0,0.0,True

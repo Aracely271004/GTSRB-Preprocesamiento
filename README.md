@@ -389,3 +389,87 @@ y evaluación de rendimiento en dispositivos móviles.
 
 El respaldo completo se conserva en Google Drive bajo
 el nombre entrenamiento_robusto_e83054c85a9b571a.zip.
+
+## Tercera unidad: clasificación selectiva
+
+### Calibración, incertidumbre y abstención
+
+Se evaluaron seis clasificadores congelados
+(CNN personalizada, ResNet18 y MobileNetV2,
+en versiones originales y robustas) mediante
+Temperature Scaling y mecanismos de abstención.
+
+El protocolo empleó 28 condiciones experimentales,
+incluyendo imágenes limpias y nueve familias de
+degradaciones con tres severidades.
+
+La validación se dividió en Val-A y Val-B,
+con 4 170 imágenes y 139 secuencias cada una,
+sin secuencias compartidas.
+
+Las temperaturas se ajustaron en Val-A.
+Las puntuaciones de certeza y los umbrales
+se seleccionaron en Val-B, antes de evaluar test.
+
+### Resultados de calibración en prueba
+
+Mezcla experimental: 35 % imágenes limpias
+y 65 % imágenes degradadas.
+
+| Modelo | Temperatura | ECE antes | ECE después |
+|---|---:|---:|---:|
+| CNN original | 1,6703 | 4,93 % | 3,31 % |
+| ResNet18 original | 2,2827 | 6,57 % | 2,22 % |
+| MobileNetV2 original | 2,0935 | 9,14 % | 0,28 % |
+| CNN robusta | 1,0267 | 1,82 % | 2,13 % |
+| ResNet18 robusta | 1,4622 | 0,71 % | 0,82 % |
+| MobileNetV2 robusta | 1,3061 | 1,82 % | 0,70 % |
+
+Temperature Scaling no modificó ninguna de las
+clases predichas en validación ni en prueba.
+
+### Resultados de clasificación selectiva
+
+Objetivo experimental: riesgo del 1 % entre
+predicciones aceptadas.
+
+| Modelo | Umbral | Cobertura test | Riesgo test |
+|---|---:|---:|---:|
+| CNN original | 0,86 | 63,18 % | 0,70 % |
+| ResNet18 original | 0,79 | 78,52 % | 1,21 % |
+| MobileNetV2 original | 0,94 | 64,99 % | 0,76 % |
+| CNN robusta | 0,87 | 75,95 % | 0,67 % |
+| ResNet18 robusta | 0,67 | 93,81 % | 0,67 % |
+| MobileNetV2 robusta | 0,88 | 83,14 % | 0,91 % |
+
+ResNet18 robusta presentó el mejor compromiso
+experimental entre riesgo y cobertura.
+
+MobileNetV2 robusta constituye un candidato para
+la implementación móvil, sujeto a las pruebas de
+exportación, latencia y recursos del dispositivo.
+
+Ningún modelo mantuvo puntualmente el objetivo
+del 1 % sobre el conjunto de degradaciones severas.
+
+### Limitaciones
+
+El riesgo experimental no constituye una garantía
+estadística generalizable ni una garantía de
+seguridad vial.
+
+La calibración no recupera información destruida
+por degradaciones severas.
+
+Se requiere validación externa con señales
+peruanas y evaluación integrada del detector,
+clasificador y mecanismo de abstención.
+
+### Notebook y evidencias
+
+- [Notebook 06: calibración e incertidumbre](notebooks/06_Calibracion_Incertidumbre_GTSRB.ipynb)
+- [Resultados experimentales](results/calibracion/)
+- [Configuración móvil](results/calibracion/config/calibracion_movil.json)
+- [Curvas de riesgo-cobertura](results/calibracion/figures/06_riesgo_cobertura_test.png)
+
+Identificador experimental: `ade1474f124136e5`.

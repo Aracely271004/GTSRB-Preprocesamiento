@@ -1,0 +1,2 @@
+tipo,modelo,degradacion,severidad,concordancia_FP32_historico,concordancia_FP16_historico,discordantes_FP32,discordantes_FP16,accuracy_historico,accuracy_FP32,accuracy_FP16,F1_historico,F1_FP32,F1_FP16,max_dif_confianza_FP16
+robusto,CNNPersonalizada,baja_iluminacion,3,0.9924460431654676,1.0,63,0,0.7052757793764988,0.7052757793764988,0.7052757793764988,0.6812065868362287,0.6807493469597985,0.6812065868362287,0.0

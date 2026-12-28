@@ -181,3 +181,76 @@ frente a la restauración previa a la clasificación.
 - Detección de señales en escenas completas.
 - Adaptación experimental a señales de tránsito peruanas.
 - Exportación e integración de modelos móviles.
+
+## Calibración e incertidumbre - 28/12/2026
+
+### Participación
+
+- Aracely Fiorela Corampa Palacios:
+  implementación del notebook 06, auditoría
+  preliminar, pruebas sintéticas y publicación
+  en la rama feature/calibracion.
+- Timoteo Quispe Merma:
+  ejecución en Google Colab, diagnóstico de
+  precisión numérica, interpretación científica
+  y consolidación de resultados.
+
+Commit inicial de implementación: `326ae88`.
+
+### Ejecución experimental
+
+- GPU Tesla T4.
+- Seis clasificadores congelados.
+- 28 condiciones experimentales.
+- 3 522 960 inferencias principales.
+- Val-A y Val-B separadas por secuencias.
+- Decisiones congeladas antes de evaluar test.
+
+### Enmienda metodológica: FP32 y FP16
+
+Durante el control de compatibilidad de validación
+se encontraron diferencias numéricas respecto
+a los experimentos anteriores, realizados con
+precisión mixta FP16.
+
+En CNN robusta, bajo iluminación severa,
+la concordancia FP32 fue de 99,2446 %.
+
+La inferencia complementaria mediante FP16
+reprodujo las predicciones históricas con una
+concordancia del 100 %.
+
+Antes de evaluar test se incorporó un control
+complementario para verificar estas discrepancias.
+
+Se conservaron los logits FP32 y las tolerancias
+originales de accuracy y F1-macro.
+
+La enmienda no modificó el identificador del
+experimento ni las reglas de selección de
+temperaturas y umbrales.
+
+### Resultados
+
+- ResNet18 robusta: cobertura 93,81 %,
+  riesgo selectivo 0,67 %.
+- CNN robusta: cobertura 75,95 %,
+  riesgo selectivo 0,67 %.
+- MobileNetV2 robusta: cobertura 83,14 %,
+  riesgo selectivo 0,91 %.
+
+Se identificaron limitaciones importantes
+ante oclusión y deterioro severos.
+
+### Almacenamiento
+
+Run ID: `ade1474f124136e5`.
+
+El experimento completo se conserva en Google Drive.
+
+Se incorporaron 47 archivos al directorio
+results/calibracion, incluido el inventario original.
+Los logits y los identificadores individuales
+permanecen en el almacenamiento experimental.
+
+Los notebooks 01 al 05 permanecen sin modificaciones.
