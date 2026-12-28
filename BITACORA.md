@@ -92,3 +92,45 @@
 ### Siguiente actividad
 
 Desarrollar el notebook 04_Restauracion_Imagenes_GTSRB.ipynb.
+
+### Experimento 02: restauración de imágenes
+
+- Identificador: 36353ad64cf88cd4.
+- Entrenamiento de un autoencoder convolucional residual.
+- Comparación con restauración clásica y clasificación directa.
+- 370 947 parámetros y 15 épocas de entrenamiento.
+- 504 evaluaciones modelo-condición.
+- 5 284 440 inferencias de clasificación.
+- Auditoría de 76 archivos mediante SHA-256.
+- Recalculo de 504 métricas por condición.
+- Verificación de 21 672 registros de métricas por clase.
+- Compatibilidad completa con el experimento de robustez.
+- Incorporación del notebook y 18 archivos científicos.
+
+### Resultados principales de restauración
+
+- CNN personalizada: incremento de F1-macro de 1,89 pp.
+- MobileNetV2: incremento de F1-macro de 1,17 pp.
+- ResNet18: incremento de F1-macro de 0,60 pp.
+- ResNet18 obtuvo un F1-macro degradado de 81,58 %.
+- PSNR promedio del autoencoder: 24,2334 dB.
+- SSIM promedio del autoencoder: 0,7966.
+- Se corrigieron 14 793 predicciones y se introdujeron
+  1 408 nuevos errores acumulados.
+
+### Decisiones técnicas
+
+- Conservar el autoencoder como estrategia complementaria.
+- Evitar aplicar indiscriminadamente la restauración clásica.
+- No afirmar que es posible recuperar toda la información
+  perdida por oclusión o deterioro severo.
+- Evaluar clasificadores entrenados directamente con
+  degradaciones simuladas.
+- Mantener los checkpoints y respaldos completos en Drive.
+- Incorporar mecanismos de abstención ante incertidumbre.
+
+### Siguiente actividad
+
+Desarrollar el notebook 05_Entrenamiento_Robusto_GTSRB.ipynb
+y comparar el reconocimiento directo de imágenes degradadas
+frente a la restauración previa a la clasificación.

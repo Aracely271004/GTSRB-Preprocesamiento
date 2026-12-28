@@ -49,9 +49,14 @@ con resultados reales y limitaciones documentadas.
 ## Fase 5. Detección, restauración y deterioro
 
 - [ ] Entrenar YOLO para detectar señales.
-- [ ] Evaluar métodos básicos de restauración.
-- [ ] Experimentar con autoencoders y GAN.
-- [ ] Comparar clasificación con y sin restauración.
+- [x] Evaluar métodos básicos de restauración.
+- [x] Experimentar con autoencoders.
+- [ ] Experimentar con GAN si aporta mejoras medibles.
+- [x] Comparar clasificación con y sin restauración.
+- [x] Evaluar deterioro superficial simulado.
+- [ ] Entrenar clasificadores robustos ante degradaciones.
+- [ ] Comparar entrenamiento robusto frente a restauración.
+- [ ] Evaluar calibración, incertidumbre y abstención.
 - [ ] Evaluar el deterioro físico.
 - [ ] Experimentar con Transformers si los recursos lo permiten.
 - [ ] Evaluar Stable Diffusion para aumentación de datos.

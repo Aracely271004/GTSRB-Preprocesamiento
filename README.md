@@ -235,3 +235,70 @@ Los resultados no constituyen una validación en carreteras reales.
 
 El respaldo completo de predicciones individuales se conserva
 en Google Drive bajo el nombre robustez_86ac3203dc644da7.zip.
+
+## 14. Tercera unidad: restauración de imágenes
+
+Se compararon tres estrategias de procesamiento:
+
+- Clasificación sin restauración.
+- Restauración clásica mediante gamma, CLAHE y realce de nitidez.
+- Restauración mediante un autoencoder convolucional residual.
+
+Los tres clasificadores permanecieron congelados durante
+el entrenamiento del restaurador.
+
+El protocolo comprendió 504 evaluaciones modelo-condición
+y 5 284 440 inferencias de clasificación.
+
+### Rendimiento sobre imágenes degradadas de prueba
+
+| Modelo | Sin restaurar | Clásica | Autoencoder |
+|---|---:|---:|---:|
+| CNN personalizada | 70,28 % | 71,22 % | 72,17 % |
+| MobileNetV2 | 74,61 % | 74,41 % | 75,78 % |
+| ResNet18 | 80,98 % | 79,73 % | 81,58 % |
+
+Los valores corresponden al F1-macro promedio sobre
+las 27 condiciones degradadas.
+
+### Calidad de reconstrucción
+
+| Método | PSNR (dB) | SSIM |
+|---|---:|---:|
+| Sin restauración | 23,1988 | 0,7556 |
+| Restauración clásica | 14,2915 | 0,5851 |
+| Autoencoder | 24,2334 | 0,7966 |
+
+El autoencoder presentó sus mayores mejoras ante
+condiciones de baja iluminación.
+
+La recuperación de información visual perdida por
+oclusiones y deterioro superficial fue limitada.
+
+### Reproducibilidad
+
+- Identificador experimental: 36353ad64cf88cd4.
+- Parámetros del autoencoder: 370 947.
+- Semilla experimental: 42.
+- Épocas ejecutadas: 15.
+- Mejor época: 15.
+- Mejor pérdida L1 de validación: 0,063986.
+- GPU: NVIDIA Tesla T4.
+
+Se verificaron 76 archivos mediante SHA-256 y se
+recalcularon 504 métricas por condición y 21 672
+registros de métricas por clase.
+
+Las predicciones y los valores de confianza de los
+grupos de referencia coincidieron con los del
+experimento de robustez.
+
+### Recursos
+
+- [Notebook de restauración](notebooks/04_Restauracion_Imagenes_GTSRB.ipynb)
+- [Configuración experimental](results/restauracion/config/)
+- [Resultados cuantitativos](results/restauracion/results/)
+- [Figuras experimentales](results/restauracion/figures/)
+
+El respaldo completo se conserva en Google Drive bajo
+el nombre restauracion_36353ad64cf88cd4.zip.
