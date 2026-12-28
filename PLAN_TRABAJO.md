@@ -92,3 +92,33 @@ reproducibles en el dispositivo evaluado.
 - [ ] Referencias bibliográficas.
 - [ ] Compilación del artículo PDF.
 - [ ] Verificación final del repositorio.
+
+## Estado actualizado al 28/12/2026
+
+Este estado actualiza la planificación previa de
+la tercera unidad.
+
+| Etapa | Estado |
+|---|---|
+| 01. Análisis exploratorio | Completado |
+| 02. Entrenamiento y clasificación | Completado |
+| 03. Evaluación de robustez | Completado |
+| 04. Restauración de imágenes | Completado |
+| 05. Entrenamiento robusto | Completado |
+| 06. Calibración e incertidumbre | Ejecutado y consolidado |
+| 07. Detección de señales | En ejecución |
+| 08. Exportación y optimización | Pendiente |
+| 09. Prototipo móvil offline | Pendiente |
+| 10. Validación externa en Perú | Pendiente |
+| 11. Artículo científico LaTeX | Pendiente |
+
+### Actividades siguientes
+
+- Evaluar YOLOv8n con GTSDB.
+- Analizar la robustez del detector.
+- Exportar y optimizar los modelos candidatos.
+- Comparar tamaño, latencia y rendimiento.
+- Integrar detección, clasificación y abstención.
+- Implementar cámara y alertas de voz en Flutter.
+- Evaluar el sistema integrado.
+- Elaborar el artículo científico.

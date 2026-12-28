@@ -1,0 +1,7 @@
+split,tipo,modelo,discordantes_fp16,max_dif_confianza_fp16
+val,original,CNNPersonalizada,0,2.384185791015625e-07
+val,original,ResNet18,0,1.7881393432617188e-07
+val,original,MobileNetV2,0,1.7881393432617188e-07
+val,robusto,CNNPersonalizada,0,2.384185791015625e-07
+val,robusto,ResNet18,0,1.1920928955078125e-07
+val,robusto,MobileNetV2,0,2.384185791015625e-07

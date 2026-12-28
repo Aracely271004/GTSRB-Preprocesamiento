@@ -1,0 +1,23 @@
+[
+  {
+    "inicio_utc": "2026-12-28T22:48:14Z",
+    "entorno_sha256": "995bd9fb75cefe4ac9d5a508f98b227c1edf2de63ab62be34d3af56cfdfbd9da",
+    "entorno": {
+      "python": "3.13.18",
+      "sistema": "Linux",
+      "pytorch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "cuda": "13.0",
+      "opencv": "4.14.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3",
+      "gpu": "Tesla T4",
+      "memoria_gpu_gib": 14.56,
+      "dispositivo": "cuda:0",
+      "precision": "FP32",
+      "semilla": 42
+    }
+  }
+]
