@@ -1,0 +1,14 @@
+{
+  "run_id": "373fa3982b8b8aea",
+  "formula": [
+    "efectiva_xy",
+    "letterbox_entero",
+    "none"
+  ],
+  "sintetica_apta": true,
+  "formulas_equivalentes": [
+    "efectiva_xy|letterbox_entero|none"
+  ],
+  "origen": "solo pruebas sintéticas",
+  "tolerancia_px": 0.002
+}

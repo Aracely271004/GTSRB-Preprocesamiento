@@ -1,0 +1,384 @@
+{
+  "esquema": "viasegura-calibracion/1.2",
+  "run_id": "ade1474f124136e5",
+  "dataset": "GTSRB",
+  "num_clases": 43,
+  "orden_clases": "indice de salida = ClassId de GTSRB (0-42)",
+  "advertencia": "Resultado experimental con degradaciones sinteticas. No es una garantia de seguridad vial ni valida senales peruanas.",
+  "entrada": {
+    "ancho": 48,
+    "alto": 48,
+    "canales": "RGB",
+    "escala": "pixel/255",
+    "media": [
+      0.339805006980896,
+      0.31086501479148865,
+      0.32253798842430115
+    ],
+    "desviacion": [
+      0.2739660143852234,
+      0.2632899880409241,
+      0.271450012922287
+    ],
+    "formula": "(pixel/255 - media)/desviacion",
+    "preprocesamiento": "ROI con margen del 10 %, escalado proporcional (INTER_AREA al reducir, INTER_CUBIC al ampliar), relleno BORDER_REPLICATE"
+  },
+  "salida_modelo": "logits sin softmax; p = softmax(logits/temperatura)",
+  "decisiones_sha256": "d92d490420ed97d60a3e4d90af9792a4709e2779c9f5546a8ce801d60a3a2708",
+  "modelos": [
+    {
+      "id": "original__CNNPersonalizada",
+      "arquitectura": "CNNPersonalizada",
+      "variante": "original",
+      "rol": "referencia",
+      "checkpoint": "unidad_03/base_experimental/checkpoints/CNNPersonalizada.pth",
+      "checkpoint_sha256": "eb46f542c50694fbac1d76d2cc09a6fe499b8784a572595ac83104c4534bb41f",
+      "epoca": 38,
+      "parametros": 99243,
+      "temperatura": 1.6703,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.86,
+        "riesgo_val_b": 0.006530003015656516,
+        "riesgo_ic95_sup_val_b": 0.009296823116058716,
+        "cobertura_val_b": 0.642058797406519,
+        "secuencias_con_error_val_b": 88.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.92,
+          "riesgo_val_b": 0.0031434049206204096,
+          "riesgo_ic95_sup_val_b": 0.004700794076087437,
+          "cobertura_val_b": 0.5925135447197792,
+          "secuencias_con_error_val_b": 66.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.74,
+          "riesgo_val_b": 0.014883528025822573,
+          "riesgo_ic95_sup_val_b": 0.019747193808722228,
+          "cobertura_val_b": 0.7045559108268938,
+          "secuencias_con_error_val_b": 120.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.54,
+          "riesgo_val_b": 0.03820363042094464,
+          "riesgo_ic95_sup_val_b": 0.048098982113069226,
+          "cobertura_val_b": 0.7820690114575003,
+          "secuencias_con_error_val_b": 132.0
+        }
+      ]
+    },
+    {
+      "id": "original__ResNet18",
+      "arquitectura": "ResNet18",
+      "variante": "original",
+      "rol": "referencia",
+      "checkpoint": "unidad_03/base_experimental/checkpoints/ResNet18.pth",
+      "checkpoint_sha256": "8e093db7af0469e3049f387bc63a390c8ee6ca3f62f44ac975cb7caaa7bd8dde",
+      "epoca": 13,
+      "parametros": 11190891,
+      "temperatura": 2.2827,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.79,
+        "riesgo_val_b": 0.007929130373835627,
+        "riesgo_ic95_sup_val_b": 0.009484283017678594,
+        "cobertura_val_b": 0.807849276134648,
+        "secuencias_con_error_val_b": 122.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.88,
+          "riesgo_val_b": 0.003684443448090814,
+          "riesgo_ic95_sup_val_b": 0.004619043230385145,
+          "cobertura_val_b": 0.764647837285727,
+          "secuencias_con_error_val_b": 104.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.63,
+          "riesgo_val_b": 0.016860148341749665,
+          "riesgo_ic95_sup_val_b": 0.019363741181051584,
+          "cobertura_val_b": 0.8509263700150987,
+          "secuencias_con_error_val_b": 135.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.41,
+          "riesgo_val_b": 0.04285264605396429,
+          "riesgo_ic95_sup_val_b": 0.0488192168241006,
+          "cobertura_val_b": 0.9071502797761789,
+          "secuencias_con_error_val_b": 138.0
+        }
+      ]
+    },
+    {
+      "id": "original__MobileNetV2",
+      "arquitectura": "MobileNetV2",
+      "variante": "original",
+      "rol": "referencia",
+      "checkpoint": "unidad_03/base_experimental/checkpoints/MobileNetV2.pth",
+      "checkpoint_sha256": "7bc2be6bea9d111006cf6220fc5e29a814b234c97f5d58a50b476871027326c9",
+      "epoca": 19,
+      "parametros": 2278955,
+      "temperatura": 2.0935,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.94,
+        "riesgo_val_b": 0.006770855046839668,
+        "riesgo_ic95_sup_val_b": 0.008782311600108667,
+        "cobertura_val_b": 0.6497837285726971,
+        "secuencias_con_error_val_b": 112.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.97,
+          "riesgo_val_b": 0.003704945018615924,
+          "riesgo_ic95_sup_val_b": 0.004845854860189332,
+          "cobertura_val_b": 0.5843365307753797,
+          "secuencias_con_error_val_b": 92.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.84,
+          "riesgo_val_b": 0.01599183868115019,
+          "riesgo_ic95_sup_val_b": 0.01995588308528309,
+          "cobertura_val_b": 0.7356759037214669,
+          "secuencias_con_error_val_b": 134.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.58,
+          "riesgo_val_b": 0.04092016507284087,
+          "riesgo_ic95_sup_val_b": 0.04870976546408943,
+          "cobertura_val_b": 0.8306452615685228,
+          "secuencias_con_error_val_b": 139.0
+        }
+      ]
+    },
+    {
+      "id": "robusto__CNNPersonalizada",
+      "arquitectura": "CNNPersonalizada",
+      "variante": "robusto",
+      "rol": "candidato",
+      "checkpoint": "unidad_03/experimentos/03_entrenamiento_robusto/e83054c85a9b571a/checkpoints/CNNPersonalizada/best.pth",
+      "checkpoint_sha256": "c635fef863dff9f9810a0818f29e00ac15a1e9507e73d46cced2897655159179",
+      "epoca": 7,
+      "parametros": 99243,
+      "temperatura": 1.0267,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.87,
+        "riesgo_val_b": 0.005973519876248387,
+        "riesgo_ic95_sup_val_b": 0.00947454474424986,
+        "cobertura_val_b": 0.7696727062794193,
+        "secuencias_con_error_val_b": 69.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.96,
+          "riesgo_val_b": 0.0025960175239165767,
+          "riesgo_ic95_sup_val_b": 0.004928628073340971,
+          "cobertura_val_b": 0.6953814725996963,
+          "secuencias_con_error_val_b": 30.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.72,
+          "riesgo_val_b": 0.013518699928877212,
+          "riesgo_ic95_sup_val_b": 0.019361206558650677,
+          "cobertura_val_b": 0.8273270272670736,
+          "secuencias_con_error_val_b": 111.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.44,
+          "riesgo_val_b": 0.038867600710996354,
+          "riesgo_ic95_sup_val_b": 0.049713525982383204,
+          "cobertura_val_b": 0.9061715072386515,
+          "secuencias_con_error_val_b": 131.0
+        }
+      ]
+    },
+    {
+      "id": "robusto__ResNet18",
+      "arquitectura": "ResNet18",
+      "variante": "robusto",
+      "rol": "candidato",
+      "checkpoint": "unidad_03/experimentos/03_entrenamiento_robusto/e83054c85a9b571a/checkpoints/ResNet18/best.pth",
+      "checkpoint_sha256": "10f80dda722a30d22c44d6c8095f74d33390581f61f1f803af3dfb37f2d8d7f3",
+      "epoca": 11,
+      "parametros": 11190891,
+      "temperatura": 1.4622,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.67,
+        "riesgo_val_b": 0.0057754066698864105,
+        "riesgo_ic95_sup_val_b": 0.00985147695552257,
+        "cobertura_val_b": 0.949861000088815,
+        "secuencias_con_error_val_b": 98.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.8,
+          "riesgo_val_b": 0.002856449290543133,
+          "riesgo_ic95_sup_val_b": 0.004678006439539528,
+          "cobertura_val_b": 0.9348347988276019,
+          "secuencias_con_error_val_b": 60.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.44,
+          "riesgo_val_b": 0.013461563069543516,
+          "riesgo_ic95_sup_val_b": 0.01975056186285875,
+          "cobertura_val_b": 0.9717363886668415,
+          "secuencias_con_error_val_b": 120.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.05,
+          "riesgo_val_b": 0.03193978150812695,
+          "riesgo_ic95_sup_val_b": 0.0395116129318768,
+          "cobertura_val_b": 0.9999999999999958,
+          "secuencias_con_error_val_b": 132.0
+        }
+      ]
+    },
+    {
+      "id": "robusto__MobileNetV2",
+      "arquitectura": "MobileNetV2",
+      "variante": "robusto",
+      "rol": "candidato",
+      "checkpoint": "unidad_03/experimentos/03_entrenamiento_robusto/e83054c85a9b571a/checkpoints/MobileNetV2/best.pth",
+      "checkpoint_sha256": "7662b6997ec304a32323d51f0b933b274c866b8a661a4d395c9a7642e7a72428",
+      "epoca": 11,
+      "parametros": 2278955,
+      "temperatura": 1.3061,
+      "puntuacion": {
+        "metodo": "confianza_maxima",
+        "formula": "max(p)",
+        "orientacion": "mayor = mas certeza"
+      },
+      "operacion": {
+        "riesgo_objetivo": 0.01,
+        "estado": "seleccionado",
+        "umbral": 0.88,
+        "riesgo_val_b": 0.005850114213770031,
+        "riesgo_ic95_sup_val_b": 0.009990052212582522,
+        "cobertura_val_b": 0.8472448707700488,
+        "secuencias_con_error_val_b": 87.0
+      },
+      "politica_abstencion": {
+        "aceptar_si": "puntuacion >= umbral",
+        "al_abstenerse": "no emitir alerta especifica de senal; indicar que no se reconocio con certeza suficiente"
+      },
+      "distribucion_validacion": "Val-B: 35 % originales + 65 % degradadas (27 condiciones)",
+      "alternativas": [
+        {
+          "riesgo_objetivo": 0.005,
+          "estado": "seleccionado",
+          "umbral": 0.96,
+          "riesgo_val_b": 0.002464971530413469,
+          "riesgo_ic95_sup_val_b": 0.004906363955228111,
+          "cobertura_val_b": 0.7981086242117406,
+          "secuencias_con_error_val_b": 39.0
+        },
+        {
+          "riesgo_objetivo": 0.02,
+          "estado": "seleccionado",
+          "umbral": 0.73,
+          "riesgo_val_b": 0.01265327361092159,
+          "riesgo_ic95_sup_val_b": 0.01958961822245584,
+          "cobertura_val_b": 0.8884399147348775,
+          "secuencias_con_error_val_b": 111.0
+        },
+        {
+          "riesgo_objetivo": 0.05,
+          "estado": "seleccionado",
+          "umbral": 0.38,
+          "riesgo_val_b": 0.036826292683313805,
+          "riesgo_ic95_sup_val_b": 0.04972185539757803,
+          "cobertura_val_b": 0.9517705835331721,
+          "secuencias_con_error_val_b": 133.0
+        }
+      ]
+    }
+  ]
+}

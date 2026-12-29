@@ -1,0 +1,115 @@
+{
+  "version": "08-1.0",
+  "seed": 42,
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "ultralytics": "8.4.265",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "gpu": null,
+    "threads": 2,
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "opset": 17,
+  "sources": {
+    "calibration": "ade1474f124136e5",
+    "detector": "601ad1f144927893",
+    "detector_hash": "6a5970c20c52e0f18ec0ae67bfec0d128002ad55e7b0a4769993dde198c863d8",
+    "classifiers": {
+      "CNNPersonalizada": "c635fef863dff9f9810a0818f29e00ac15a1e9507e73d46cced2897655159179",
+      "ResNet18": "10f80dda722a30d22c44d6c8095f74d33390581f61f1f803af3dfb37f2d8d7f3",
+      "MobileNetV2": "7662b6997ec304a32323d51f0b933b274c866b8a661a4d395c9a7642e7a72428"
+    },
+    "calibration_config": "30ff862943570ba2df5af100186d55abce5db3e369941f869779f1e3851879a3",
+    "detector_config": "0b3bdb5730d9a5603cbba3f9f5c66378779ef4da60b85e1d29b908ecc68d738b"
+  },
+  "quantization": {
+    "format": "QDQ",
+    "activation": "QInt8",
+    "weight": "QInt8",
+    "per_channel": true,
+    "calibration": "MinMax, train GTSRB exclusivo",
+    "n_per_class": 8
+  },
+  "cls_n_per_class": 20,
+  "cls_conditions": [
+    [
+      "original",
+      0,
+      null
+    ],
+    [
+      "desenfoque_movimiento",
+      3,
+      11
+    ],
+    [
+      "baja_iluminacion",
+      3,
+      3.0
+    ],
+    [
+      "oclusion",
+      3,
+      0.4
+    ],
+    [
+      "deterioro_superficial",
+      3,
+      0.55
+    ]
+  ],
+  "det_conditions": [
+    [
+      "limpia",
+      0,
+      null
+    ],
+    [
+      "desenfoque_movimiento",
+      3,
+      25
+    ],
+    [
+      "ruido_gaussiano",
+      3,
+      32
+    ]
+  ],
+  "cls_weights": "50% limpia + 50% media de 4 condiciones severas (diferente de 06)",
+  "tolerances": {
+    "fp32_logit_abs": 0.005,
+    "fp32_agreement": 0.999,
+    "fp32_accept_agreement": 0.999,
+    "int8_agreement": 0.98,
+    "int8_accept_agreement": 0.97,
+    "int8_f1_drop": 0.01,
+    "int8_accuracy_drop": 0.01,
+    "int8_coverage_delta": 0.02,
+    "int8_risk_increase": 0.005,
+    "det_ap50_delta": 0.01,
+    "det_map_delta": 0.01,
+    "det_recall_delta": 0.01,
+    "det_f1_delta": 0.01,
+    "det_operating_match": 0.98
+  },
+  "bench": {
+    "batch": 1,
+    "warmup": 10,
+    "repeats_classifier": 60,
+    "repeats_detector": 30,
+    "threads": 2
+  },
+  "selection": "Portabilidad y validación: F1 a 2 pp, cobertura a 5 pp, riesgo a 0.5 pp; menor tamaño, luego P50",
+  "no_test": true
+}

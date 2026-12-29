@@ -1,0 +1,13 @@
+h,w,native_boxes,independent_pre,trace_disponible,native_scale_args,pre_scale_max_abs,native_post_max_abs
+800,1360,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(800, 1360, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+1360,800,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(1360, 800, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+640,640,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(640, 640, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+721,1283,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(721, 1283, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+1283,721,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(1283, 721, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+480,640,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(480, 640, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+641,480,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(641, 480, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+359,1137,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(359, 1137, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+1137,359,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(1137, 359, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+900,1600,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(900, 1600, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+128,257,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(128, 257, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0
+257,128,7,7,True,"{""img1_shape"": ""torch.Size([640, 640])"", ""img0_shape"": ""(257, 128, 3)"", ""ratio_pad"": ""None"", ""padding"": ""True"", ""xywh"": ""False""}",0.0,0.0

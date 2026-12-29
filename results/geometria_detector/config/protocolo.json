@@ -1,0 +1,413 @@
+{
+  "version": "08C-1.0",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "ultralytics": "8.4.265",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "threads": 2,
+    "gpu": null,
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "parent": {
+    "calibration": "ade1474f124136e5",
+    "detector": "601ad1f144927893",
+    "detector_hash": "6a5970c20c52e0f18ec0ae67bfec0d128002ad55e7b0a4769993dde198c863d8",
+    "classifiers": {
+      "CNNPersonalizada": "c635fef863dff9f9810a0818f29e00ac15a1e9507e73d46cced2897655159179",
+      "ResNet18": "10f80dda722a30d22c44d6c8095f74d33390581f61f1f803af3dfb37f2d8d7f3",
+      "MobileNetV2": "7662b6997ec304a32323d51f0b933b274c866b8a661a4d395c9a7642e7a72428"
+    },
+    "calibration_config": "30ff862943570ba2df5af100186d55abce5db3e369941f869779f1e3851879a3",
+    "detector_config": "0b3bdb5730d9a5603cbba3f9f5c66378779ef4da60b85e1d29b908ecc68d738b"
+  },
+  "run08": "fda64364a3d3f7b1",
+  "run08b": "cbf6d7ccaffd8b2f",
+  "onnx_sha256": "fec1256d341797a73e64fa78b89d1357eafad2df7f6d0e0a57dd4572896f766b",
+  "original_zip_hashes": {
+    "deteccion_robusta_601ad1f144927893.zip": "95125d1d2b35d370320f47ff8823d1ec08b32fc8c7a0ee6044c315a7f5a0be8f",
+    "exportacion_evidencias_fda64364a3d3f7b1.zip": "1678678b20580ae75fca27da519b21deb507340d12528527ab5a8c6995d8839d",
+    "exportacion_movil_fda64364a3d3f7b1_NO_APTO.zip": "2193c430423ba6ec0497476087680f28c84dacfbcd82742ae61f86c316936331",
+    "paridad_detector_evidencias_cbf6d7ccaffd8b2f.zip": "ad5fb7db74cc4ed9ff3193dc7972faa44877534bae87b967e57763c3bed77e54"
+  },
+  "conditions": [
+    [
+      "limpia",
+      0,
+      null
+    ],
+    [
+      "desenfoque_movimiento",
+      3,
+      25
+    ],
+    [
+      "ruido_gaussiano",
+      3,
+      32
+    ]
+  ],
+  "original_tolerances": {
+    "det_ap50_delta": 0.01,
+    "det_map_delta": 0.01,
+    "det_recall_delta": 0.01,
+    "det_f1_delta": 0.01,
+    "det_operating_match": 0.98
+  },
+  "diagnostic_ids": [
+    "00054",
+    "00316",
+    "00380",
+    "00386",
+    "00398",
+    "00544"
+  ],
+  "synthetic_shapes": [
+    [
+      800,
+      1360
+    ],
+    [
+      1360,
+      800
+    ],
+    [
+      640,
+      640
+    ],
+    [
+      721,
+      1283
+    ],
+    [
+      1283,
+      721
+    ],
+    [
+      480,
+      640
+    ],
+    [
+      641,
+      480
+    ],
+    [
+      359,
+      1137
+    ],
+    [
+      1137,
+      359
+    ],
+    [
+      900,
+      1600
+    ],
+    [
+      128,
+      257
+    ],
+    [
+      257,
+      128
+    ]
+  ],
+  "geometry_formulas": [
+    [
+      "nominal",
+      "letterbox_entero",
+      "none"
+    ],
+    [
+      "nominal",
+      "letterbox_entero",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "letterbox_entero",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "letterbox_entero",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "unrounded_round",
+      "none"
+    ],
+    [
+      "nominal",
+      "unrounded_round",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "unrounded_round",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "unrounded_round",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "unrounded_fractional",
+      "none"
+    ],
+    [
+      "nominal",
+      "unrounded_fractional",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "unrounded_fractional",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "unrounded_fractional",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "resized_fractional",
+      "none"
+    ],
+    [
+      "nominal",
+      "resized_fractional",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "resized_fractional",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "resized_fractional",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "unrounded_floor",
+      "none"
+    ],
+    [
+      "nominal",
+      "unrounded_floor",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "unrounded_floor",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "unrounded_floor",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "unrounded_trunc",
+      "none"
+    ],
+    [
+      "nominal",
+      "unrounded_trunc",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "unrounded_trunc",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "unrounded_trunc",
+      "round_before"
+    ],
+    [
+      "nominal",
+      "none",
+      "none"
+    ],
+    [
+      "nominal",
+      "none",
+      "round_final"
+    ],
+    [
+      "nominal",
+      "none",
+      "floor_final"
+    ],
+    [
+      "nominal",
+      "none",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "letterbox_entero",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "letterbox_entero",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "letterbox_entero",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "letterbox_entero",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_round",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_round",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_round",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_round",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_fractional",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_fractional",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_fractional",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_fractional",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "resized_fractional",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "resized_fractional",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "resized_fractional",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "resized_fractional",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_floor",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_floor",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_floor",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_floor",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_trunc",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_trunc",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_trunc",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "unrounded_trunc",
+      "round_before"
+    ],
+    [
+      "efectiva_xy",
+      "none",
+      "none"
+    ],
+    [
+      "efectiva_xy",
+      "none",
+      "round_final"
+    ],
+    [
+      "efectiva_xy",
+      "none",
+      "floor_final"
+    ],
+    [
+      "efectiva_xy",
+      "none",
+      "round_before"
+    ]
+  ],
+  "synthetic_atol_px": 0.002,
+  "synthetic_score_atol": 1e-06,
+  "selection": "Primera fórmula que reproduce todos los casos sintéticos; no usar resultados reales para ajustar",
+  "approval": "Geometría sintética + nueve controles originales vs histórico, PyTorch CPU y ONNX nativo; tensor de entrada igual",
+  "scope": "validación conocida; sin test; sin modificación de pesos"
+}

@@ -1,0 +1,10 @@
+condicion,comparacion,referencia,candidato,coincidencias,denominador,coincidencia_cajas,delta_AP50,delta_mAP50_95,delta_recall,delta_f1,apto
+limpia,postproceso_candidato,ONNX_Ultralytics,ONNX_NumPy_08B,139,151,0.9205298013245033,0.0,-0.007588319943487187,0.0,0.0,False
+limpia,historico_candidato,Historico_07B,ONNX_NumPy_08B,139,151,0.9205298013245033,0.0,-0.007588319943487187,0.0,0.0,False
+limpia,cpu_candidato,PyTorch_CPU,ONNX_NumPy_08B,139,151,0.9205298013245033,0.0,-0.007588319943487187,0.0,0.0,False
+desenfoque_movimiento,postproceso_candidato,ONNX_Ultralytics,ONNX_NumPy_08B,67,67,1.0,0.0032424165896792756,2.407793663317115e-05,0.0,0.0,True
+desenfoque_movimiento,historico_candidato,Historico_07B,ONNX_NumPy_08B,67,67,1.0,0.0032424165896792756,2.407793663317115e-05,0.0,0.0,True
+desenfoque_movimiento,cpu_candidato,PyTorch_CPU,ONNX_NumPy_08B,67,67,1.0,0.0032424165896792756,2.407793663317115e-05,0.0,0.0,True
+ruido_gaussiano,postproceso_candidato,ONNX_Ultralytics,ONNX_NumPy_08B,97,97,1.0,0.0,-0.0015762152728091006,0.0,0.0,True
+ruido_gaussiano,historico_candidato,Historico_07B,ONNX_NumPy_08B,97,97,1.0,-3.8341626673599194e-07,-0.0015763686712759184,0.0,0.0,True
+ruido_gaussiano,cpu_candidato,PyTorch_CPU,ONNX_NumPy_08B,97,97,1.0,3.330490416786347e-08,-0.0015762087587616325,0.0,0.0,True

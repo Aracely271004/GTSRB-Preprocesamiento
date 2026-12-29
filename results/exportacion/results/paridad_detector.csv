@@ -1,0 +1,4 @@
+condicion,delta_AP50,delta_mAP50_95,delta_recall,delta_f1,coincidencia_cajas,apto
+limpia,0.0,-0.007588319943487187,0.0,0.0,0.9205298013245033,False
+desenfoque_movimiento,0.0032424165896792756,2.407793663317115e-05,0.0,0.0,1.0,True
+ruido_gaussiano,-3.8341626673599194e-07,-0.0015763686712759184,0.0,0.0,1.0,True

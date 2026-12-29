@@ -1,0 +1,70 @@
+{
+  "version": "08B-1.0",
+  "seed": 42,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "ultralytics": "8.4.265",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "threads": 2,
+    "gpu": null,
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "parent": {
+    "calibration": "ade1474f124136e5",
+    "detector": "601ad1f144927893",
+    "detector_hash": "6a5970c20c52e0f18ec0ae67bfec0d128002ad55e7b0a4769993dde198c863d8",
+    "classifiers": {
+      "CNNPersonalizada": "c635fef863dff9f9810a0818f29e00ac15a1e9507e73d46cced2897655159179",
+      "ResNet18": "10f80dda722a30d22c44d6c8095f74d33390581f61f1f803af3dfb37f2d8d7f3",
+      "MobileNetV2": "7662b6997ec304a32323d51f0b933b274c866b8a661a4d395c9a7642e7a72428"
+    },
+    "calibration_config": "30ff862943570ba2df5af100186d55abce5db3e369941f869779f1e3851879a3",
+    "detector_config": "0b3bdb5730d9a5603cbba3f9f5c66378779ef4da60b85e1d29b908ecc68d738b"
+  },
+  "run08": "fda64364a3d3f7b1",
+  "onnx_sha256": "fec1256d341797a73e64fa78b89d1357eafad2df7f6d0e0a57dd4572896f766b",
+  "original_zip_hashes": {
+    "deteccion_robusta_601ad1f144927893.zip": "95125d1d2b35d370320f47ff8823d1ec08b32fc8c7a0ee6044c315a7f5a0be8f",
+    "exportacion_evidencias_fda64364a3d3f7b1.zip": "1678678b20580ae75fca27da519b21deb507340d12528527ab5a8c6995d8839d",
+    "exportacion_movil_fda64364a3d3f7b1_NO_APTO.zip": "2193c430423ba6ec0497476087680f28c84dacfbcd82742ae61f86c316936331"
+  },
+  "conditions": [
+    [
+      "limpia",
+      0,
+      null
+    ],
+    [
+      "desenfoque_movimiento",
+      3,
+      25
+    ],
+    [
+      "ruido_gaussiano",
+      3,
+      32
+    ]
+  ],
+  "original_tolerances": {
+    "det_ap50_delta": 0.01,
+    "det_map_delta": 0.01,
+    "det_recall_delta": 0.01,
+    "det_f1_delta": 0.01,
+    "det_operating_match": 0.98
+  },
+  "candidate": "NMS codicioso xyxy FP32, score descendente estable, IoU estricto > 0.70, max_det 300, sin integerización",
+  "letterbox": "idéntico 08, 640x640 RGB /255, INTER_LINEAR, padding 114",
+  "approval": "Todos los controles vs histórico 07B, PyTorch nativo CPU y ONNX nativo CPU en las 3 condiciones; sin test",
+  "scope": "diagnóstico adicional en val GTSDB; no inferencia integrada ni en dispositivo"
+}

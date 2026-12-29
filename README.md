@@ -599,3 +599,105 @@ Identificadores experimentales:
 
 - Notebook 07: `aaa114b5c642b2d5`.
 - Notebook 07B: `601ad1f144927893`.
+
+## Exportación y paridad ONNX
+
+Se exportaron los clasificadores candidatos y el
+detector robusto YOLOv8n para su ejecución local
+mediante ONNX Runtime.
+
+El protocolo evaluó la conservación de métricas,
+tamaño, latencia, calibración y abstención.
+
+### Modelos seleccionados
+
+| Componente | Modelo | Formato |
+|---|---|---|
+| Detector | YOLOv8n robusto | ONNX FP32 |
+| Clasificador | ResNet18 robusta | ONNX FP32 |
+
+### Corrección del postprocesamiento
+
+Los notebooks 08 y 08B identificaron una concordancia
+del 92,05 % de las cajas en imágenes limpias,
+inferior al criterio mínimo del 98 %.
+
+El notebook 08C identificó diferencias en la
+transformación inversa del letterbox.
+
+Se implementaron factores efectivos de escalado
+independientes para los ejes horizontal y vertical,
+conservando el padding entero y las coordenadas
+en precisión flotante.
+
+La formulación seleccionada reprodujo correctamente
+los 12 casos geométricos sintéticos.
+
+### Resultados definitivos de paridad
+
+| Condición | Cajas coincidentes | Total | Concordancia |
+|---|---:|---:|---:|
+| Limpia | 151 | 151 | 100 % |
+| Movimiento severo | 67 | 67 | 100 % |
+| Ruido gaussiano severo | 97 | 97 | 100 % |
+| Total | 315 | 315 | 100 % |
+
+Se superaron los nueve controles obligatorios
+frente a las referencias histórica, PyTorch CPU
+y ONNX nativo.
+
+### Rendimiento del detector exportado
+
+| Métrica | Limpia | Movimiento severo | Ruido severo |
+|---|---:|---:|---:|
+| AP50 | 94,51 % | 42,28 % | 66,81 % |
+| mAP50-95 | 74,79 % | 20,13 % | 49,85 % |
+| Precisión | 94,04 % | 67,16 % | 93,81 % |
+| Recall | 89,87 % | 28,48 % | 57,59 % |
+| F1-score | 91,91 % | 40,00 % | 71,37 % |
+
+Se conservaron las métricas del detector histórico
+dentro de las tolerancias experimentales.
+
+### Configuración móvil
+
+| Parámetro | Valor |
+|---|---|
+| Detector | YOLOv8n robusto FP32 |
+| Clasificador | ResNet18 robusta FP32 |
+| Entrada del detector | 640x640 |
+| Entrada del clasificador | 48x48 |
+| Clases GTSRB | 43 |
+| Umbral de detección | 0,60 |
+| IoU de NMS | 0,70 |
+| Temperatura | 1,4622 |
+| Umbral de clasificación selectiva | 0,67 |
+| Paquete comprimido | 50,82 MiB |
+
+El paquete se aprobó para integración experimental
+con el identificador `373fa3982b8b8aea`.
+
+Los modelos y vectores de prueba se conservan como
+artefactos externos de despliegue.
+
+### Notebooks y evidencias
+
+- [08 - Exportación y optimización](notebooks/08_Exportacion_Optimizacion_Modelos_ViaSeguraAI.ipynb)
+- [08B - Auditoría de paridad](notebooks/08B_Verificacion_Paridad_Detector_ONNX_ViaSeguraAI.ipynb)
+- [08C - Corrección geométrica](notebooks/08C_Correccion_Geometrica_Paridad_ONNX_ViaSeguraAI.ipynb)
+
+Directorios experimentales:
+
+- [Resultados de exportación](results/exportacion/)
+- [Resultados de paridad](results/paridad_detector/)
+- [Resultados de corrección geométrica](results/geometria_detector/)
+- [Contrato móvil aprobado](results/geometria_detector/config/modelo_movil.json)
+
+### Limitaciones
+
+La paridad experimental se verificó sobre validación
+conocida y no constituye una garantía de desempeño
+en Android, detección perfecta o seguridad vial.
+
+Se requiere evaluar el sistema integrado y realizar
+una validación externa con señalización peruana.

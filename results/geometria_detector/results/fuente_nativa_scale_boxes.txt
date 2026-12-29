@@ -1,0 +1,49 @@
+def scale_boxes(
+    img1_shape: tuple[int, int],
+    boxes: torch.Tensor | np.ndarray,
+    img0_shape: tuple[int, int],
+    ratio_pad: tuple | None = None,
+    padding: bool = True,
+    xywh: bool = False,
+) -> torch.Tensor | np.ndarray:
+    """Rescale bounding boxes from one image shape to another.
+
+    Rescales bounding boxes from img1_shape to img0_shape, accounting for padding and aspect ratio changes. Supports
+    both xyxy and xywh box formats. Boxes are modified in place.
+
+    Args:
+        img1_shape (tuple[int, int]): Shape of the source image (height, width).
+        boxes (torch.Tensor | np.ndarray): Bounding boxes to rescale in format (N, 4).
+        img0_shape (tuple[int, int]): Shape of the target image (height, width).
+        ratio_pad (tuple, optional): Ratio and padding as ((ratio_h, ratio_w), (pad_w, pad_h)).
+        padding (bool): Whether boxes are based on YOLO-style augmented images with padding.
+        xywh (bool): Whether box format is xywh (True) or xyxy (False).
+
+    Returns:
+        (torch.Tensor | np.ndarray): Rescaled bounding boxes in the same format as input, clipped to img0_shape for xyxy
+            boxes.
+    """
+    if not len(boxes):
+        return boxes
+    if ratio_pad is None:  # calculate from img0_shape
+        pad_y, pad_x, new_h, new_w = letterbox_span(img1_shape, img0_shape)
+        gain_y, gain_x = new_h / img0_shape[0], new_w / img0_shape[1]
+    else:
+        gain_y, gain_x = ratio_pad[0]
+        pad_x, pad_y = ratio_pad[1]
+
+    for axis, pad, gain in ((0, pad_x, gain_x), (1, pad_y, gain_y)):
+        if isinstance(boxes, torch.Tensor):
+            coords = boxes[..., axis:4:2]
+            if padding and pad:
+                (coords[..., :1] if xywh else coords).sub_(pad)
+            if gain != 1:
+                coords.div_(gain)
+        else:  # Individual NumPy columns preserve scalar precision and scale efficiently on strided arrays.
+            for i in (axis, axis + 2):
+                coord = boxes[..., i]
+                if padding and pad and (not xywh or i < 2):
+                    coord -= pad
+                if gain != 1:
+                    coord /= gain
+    return boxes if xywh else clip_boxes(boxes, img0_shape)

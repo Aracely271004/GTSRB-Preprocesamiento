@@ -1,0 +1,10 @@
+condicion,comparacion,referencia,candidato,coincidencias,denominador,coincidencia_cajas,delta_AP50,delta_mAP50_95,delta_recall,delta_f1,apto
+limpia,postproceso_candidato,ONNX_Ultralytics,ONNX_Portable_08C,151,151,1.0,0.0,0.0,0.0,0.0,True
+limpia,historico_candidato,Historico_07B,ONNX_Portable_08C,151,151,1.0,0.0,0.0,0.0,0.0,True
+limpia,cpu_candidato,PyTorch_CPU,ONNX_Portable_08C,151,151,1.0,0.0,0.0,0.0,0.0,True
+desenfoque_movimiento,postproceso_candidato,ONNX_Ultralytics,ONNX_Portable_08C,67,67,1.0,0.0,0.0,0.0,0.0,True
+desenfoque_movimiento,historico_candidato,Historico_07B,ONNX_Portable_08C,67,67,1.0,0.0,0.0,0.0,0.0,True
+desenfoque_movimiento,cpu_candidato,PyTorch_CPU,ONNX_Portable_08C,67,67,1.0,0.0,0.0,0.0,0.0,True
+ruido_gaussiano,postproceso_candidato,ONNX_Ultralytics,ONNX_Portable_08C,97,97,1.0,0.0,0.0,0.0,0.0,True
+ruido_gaussiano,historico_candidato,Historico_07B,ONNX_Portable_08C,97,97,1.0,-3.8341626673599194e-07,-1.5339846681783342e-07,0.0,0.0,True
+ruido_gaussiano,cpu_candidato,PyTorch_CPU,ONNX_Portable_08C,97,97,1.0,3.330490416786347e-08,6.514047468098028e-09,0.0,0.0,True

@@ -151,3 +151,38 @@ la tercera unidad.
 - Implementar inferencia local mediante Flutter.
 - Evaluar el rendimiento del sistema integrado.
 - Consolidar resultados para el artículo científico.
+
+## Estado actualizado al 29/12/2026
+
+Esta sección sustituye el estado de planificación
+registrado anteriormente.
+
+| Etapa | Estado |
+|---|---|
+| 01. Análisis exploratorio | Completado |
+| 02. Entrenamiento y clasificación | Completado |
+| 03. Evaluación de robustez | Completado |
+| 04. Restauración de imágenes | Completado |
+| 05. Entrenamiento robusto | Completado |
+| 06. Calibración e incertidumbre | Completado |
+| 07. Detección de señales | Completado |
+| 07B. Entrenamiento robusto YOLOv8n | Completado |
+| 08. Exportación y optimización | Completado |
+| 08B. Auditoría de paridad | Completado |
+| 08C. Corrección geométrica | Completado |
+| 09. Prototipo móvil offline | Pendiente |
+| 10. Evaluación del sistema integrado | Pendiente |
+| 11. Artículo científico LaTeX | Pendiente de consolidación |
+
+### Próxima etapa: prototipo móvil
+
+- Configurar el proyecto Flutter para Android.
+- Integrar ONNX Runtime.
+- Incorporar los modelos aprobados.
+- Reproducir los vectores de prueba del paquete móvil.
+- Implementar preprocesamiento y postprocesamiento.
+- Integrar detección, clasificación y abstención.
+- Incorporar cámara y alertas de voz en español.
+- Verificar funcionamiento offline.
+- Medir latencia y recursos en dispositivos reales.
+- Evaluar el sistema integrado y su alcance experimental.

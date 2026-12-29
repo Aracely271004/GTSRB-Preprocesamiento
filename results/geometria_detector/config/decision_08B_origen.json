@@ -1,0 +1,40 @@
+{
+  "run_id": "cbf6d7ccaffd8b2f",
+  "run_08": "fda64364a3d3f7b1",
+  "run_07B": "601ad1f144927893",
+  "detector": {
+    "modelo": "YOLOv8n_robusto",
+    "formato": "FP32",
+    "sha256": "fec1256d341797a73e64fa78b89d1357eafad2df7f6d0e0a57dd4572896f766b",
+    "apto": false,
+    "postproceso": "NMS_numpy_xyxy_FP32"
+  },
+  "clasificador": {
+    "modelo": "ResNet18",
+    "formato": "FP32",
+    "sha256": "4c71a9a4c5c02f4057ac5070bf0ab5e3d81a1a0b530442442a7d72802b881e3b"
+  },
+  "apto_para_integracion_experimental": false,
+  "preprocesamiento_coincide": true,
+  "referencias_obligatorias": [
+    "historico_candidato",
+    "cpu_candidato",
+    "postproceso_candidato"
+  ],
+  "fallos": [
+    {
+      "condicion": "limpia",
+      "comparacion": "postproceso_candidato"
+    },
+    {
+      "condicion": "limpia",
+      "comparacion": "historico_candidato"
+    },
+    {
+      "condicion": "limpia",
+      "comparacion": "cpu_candidato"
+    }
+  ],
+  "sin_test": true,
+  "advertencia": "Solo paridad experimental; no validación en dispositivo ni seguridad vial."
+}

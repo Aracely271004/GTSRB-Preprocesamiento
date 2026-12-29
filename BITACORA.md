@@ -311,3 +311,58 @@ permanecen en Google Drive.
 Exportación ONNX, cuantización de clasificadores,
 verificación de equivalencia y comparación de latencia
 y tamaño de los modelos candidatos.
+
+## Exportación y paridad ONNX - 29/12/2026
+
+### Notebook 08
+
+- Run ID: `fda64364a3d3f7b1`.
+- Exportación y evaluación de modelos ONNX.
+- Selección de ResNet18 robusta FP32.
+- Concordancia del detector limpio: 92,05 %.
+- Paquete móvil: NO APTO.
+
+### Notebook 08B
+
+- Run ID: `cbf6d7ccaffd8b2f`.
+- Auditoría independiente del detector ONNX.
+- Implementación alternativa de NMS mediante NumPy.
+- Reproducción del resultado anterior.
+- Identificación de 12 cajas discordantes en seis escenas.
+- Paquete móvil: NO APTO.
+
+### Notebook 08C
+
+- Run ID: `373fa3982b8b8aea`.
+- Evaluación de 56 formulaciones geométricas.
+- 672 comprobaciones sintéticas.
+- Selección de escalado efectivo independiente por eje.
+- Reproducción de 315 de 315 cajas operativas.
+- Concordancia del 100 % en las tres condiciones.
+- Nueve controles obligatorios superados.
+- Resolución de las discrepancias geométricas.
+- Paquete móvil: APTO para integración experimental.
+
+### Integridad y reproducibilidad
+
+Se incorporaron tres notebooks ejecutados y
+55 archivos experimentales, conservando además
+los tres inventarios de origen.
+
+Los modelos originales permanecen sin modificaciones.
+
+No se utilizaron imágenes de test ni se realizó
+reentrenamiento durante estas auditorías.
+
+El paquete móvil definitivo se conserva fuera
+del repositorio como artefacto de despliegue:
+
+`geometria_movil_373fa3982b8b8aea.zip`
+
+### Decisión
+
+Se cierra la etapa experimental de exportación
+y paridad ONNX.
+
+La siguiente etapa corresponde al desarrollo
+del prototipo móvil offline mediante Flutter.

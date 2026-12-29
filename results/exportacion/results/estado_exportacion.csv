@@ -1,0 +1,7 @@
+modelo,formato,estado,detalle
+CNNPersonalizada,FP32,exportado,
+ResNet18,FP32,exportado,
+MobileNetV2,FP32,exportado,
+CNNPersonalizada,INT8,exportado,
+ResNet18,INT8,exportado,
+MobileNetV2,INT8,exportado,
