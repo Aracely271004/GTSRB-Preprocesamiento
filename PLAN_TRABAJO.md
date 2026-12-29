@@ -122,3 +122,32 @@ la tercera unidad.
 - Implementar cámara y alertas de voz en Flutter.
 - Evaluar el sistema integrado.
 - Elaborar el artículo científico.
+
+## Actualización posterior a la detección robusta
+
+| Etapa | Estado |
+|---|---|
+| 01. Análisis exploratorio | Completado |
+| 02. Entrenamiento y clasificación | Completado |
+| 03. Evaluación de robustez | Completado |
+| 04. Restauración de imágenes | Completado |
+| 05. Entrenamiento robusto | Completado |
+| 06. Calibración e incertidumbre | Completado |
+| 07. Detección YOLOv8n | Completado |
+| 07B. Entrenamiento robusto YOLOv8n | Completado |
+| 08. Exportación y optimización | En desarrollo experimental |
+| 09. Prototipo móvil offline | Pendiente |
+| 10. Validación externa | Pendiente |
+| 11. Artículo científico LaTeX | Pendiente |
+
+### Actividades siguientes
+
+- Exportar YOLOv8n robusto a ONNX FP32.
+- Exportar los tres clasificadores robustos.
+- Evaluar cuantización INT8 de los clasificadores.
+- Verificar equivalencia de predicciones y abstención.
+- Comparar tamaño y latencia en CPU.
+- Seleccionar los candidatos para integración móvil.
+- Implementar inferencia local mediante Flutter.
+- Evaluar el rendimiento del sistema integrado.
+- Consolidar resultados para el artículo científico.

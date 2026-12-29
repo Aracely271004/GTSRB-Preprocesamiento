@@ -1,0 +1,14 @@
+{
+  "run_id": "aaa114b5c642b2d5",
+  "best_sha256": "913c955f822e1358dee5f7b8695bd4a481d800a4e65a837d8adab38c64c0dd34",
+  "decision": {
+    "conf_detector": 0.4,
+    "iou_matching": 0.5,
+    "conf_ap": 0.001,
+    "nms_iou": 0.7,
+    "imgsz": 640,
+    "metodo": "max F1 en val limpia; empate mayor umbral",
+    "match": "uno a uno"
+  },
+  "sha256": "4c42f9fcd2f413d0d870128dd06e02833e56bd6f8a71f9bdb99335683f8ff0bd"
+}

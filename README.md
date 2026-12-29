@@ -473,3 +473,129 @@ clasificador y mecanismo de abstención.
 - [Curvas de riesgo-cobertura](results/calibracion/figures/06_riesgo_cobertura_test.png)
 
 Identificador experimental: `ade1474f124136e5`.
+
+## Tercera unidad: detección de señales de tránsito
+
+### Detección y entrenamiento robusto con YOLOv8n
+
+Se implementó un detector YOLOv8n de una clase
+(traffic_sign) utilizando German Traffic Sign
+Detection Benchmark (GTSDB).
+
+El detector permite localizar las señales antes
+de realizar su clasificación mediante los modelos
+entrenados con GTSRB.
+
+### Distribución del dataset GTSDB
+
+| Conjunto | Escenas | Señales anotadas |
+|---|---:|---:|
+| Entrenamiento | 480 | 693 |
+| Validación | 120 | 158 |
+| Prueba | 300 | 361 |
+| Total | 900 | 1212 |
+
+Se conservaron las mismas particiones para comparar
+el detector original y el detector robusto.
+
+### Entrenamiento robusto
+
+Se utilizaron cinco familias de degradaciones:
+
+- Baja iluminación.
+- Desenfoque de movimiento.
+- Niebla.
+- Lluvia.
+- Ruido gaussiano.
+
+Cada familia se evaluó en tres niveles de severidad,
+obteniendo dieciséis condiciones experimentales,
+incluyendo las imágenes limpias.
+
+El entrenamiento robusto se realizó a partir del
+checkpoint original, utilizando 480 imágenes limpias
+y 480 imágenes aumentadas.
+
+Se ejecutaron 16 épocas, seleccionando el checkpoint
+de la época 8 mediante validación.
+
+### Resultados sobre el conjunto de prueba
+
+| Métrica | Original | Robusto |
+|---|---:|---:|
+| AP50 limpio | 95,43 % | 95,39 % |
+| mAP50-95 limpio | 78,95 % | 79,13 % |
+| Recall limpio | 91,41 % | 93,07 % |
+| F1 limpio | 91,29 % | 93,07 % |
+| AP50 degradado medio | 85,24 % | 89,74 % |
+| Recall degradado medio | 77,65 % | 84,62 % |
+| F1 degradado medio | 82,29 % | 87,67 % |
+| F1 mixto | 86,79 % | 90,37 % |
+| AP50 severo medio | 74,01 % | 83,21 % |
+| Recall severo medio | 65,15 % | 76,12 % |
+
+El F1 mixto pondera en partes iguales la condición
+limpia y el promedio de las condiciones degradadas.
+
+### Resultados ante degradaciones severas
+
+| Condición | AP50 original | AP50 robusto |
+|---|---:|---:|
+| Baja iluminación | 91,77 % | 93,11 % |
+| Desenfoque de movimiento | 26,00 % | 56,61 % |
+| Niebla | 93,15 % | 93,03 % |
+| Lluvia | 94,82 % | 95,08 % |
+| Ruido gaussiano | 64,33 % | 78,25 % |
+
+El detector robusto mejoró el AP50 medio bajo
+degradaciones severas en 9,20 puntos porcentuales
+y el recall medio en 10,97 puntos porcentuales.
+
+La mejora del F1 mixto fue de 3,58 puntos porcentuales,
+con un intervalo de confianza pareado del 95 %
+de [2,50; 4,76] puntos porcentuales.
+
+El bootstrap utilizó 1500 réplicas por escenas.
+
+### Detector seleccionado
+
+El protocolo de validación seleccionó YOLOv8n robusto
+como candidato principal para su exportación.
+
+| Característica | Valor |
+|---|---|
+| Resolución de entrada | 640 x 640 |
+| Clases de detección | 1 |
+| Parámetros | 3 138 003 |
+| Tamaño del checkpoint | 6,18 MiB |
+| Umbral de confianza | 0,60 |
+| IoU de NMS | 0,70 |
+
+### Limitaciones
+
+La mejora corresponde al procedimiento completo de
+entrenamiento robusto y selección del umbral.
+
+El conjunto de prueba ya había sido evaluado en el
+experimento original, por lo que las comparaciones
+estadísticas se interpretan como exploratorias.
+
+Las métricas de detección y clasificación no equivalen
+al rendimiento del sistema integrado.
+
+Se requiere validación externa con señalización peruana
+y evaluación en dispositivos móviles.
+
+### Notebooks y evidencias
+
+- [Notebook 07: detección de señales](notebooks/07_Deteccion_Senales_Transito.ipynb)
+- [Notebook 07B: entrenamiento robusto](notebooks/07B_Entrenamiento_Robusto_YOLOv8n_GTSDB.ipynb)
+- [Resultados del detector original](results/deteccion/)
+- [Resultados del detector robusto](results/deteccion_robusta/)
+- [Comparación bajo degradaciones](results/deteccion_robusta/figures/04_curvas_test.png)
+- [Mejoras ante degradaciones severas](results/deteccion_robusta/figures/05_mejora_severa_test.png)
+
+Identificadores experimentales:
+
+- Notebook 07: `aaa114b5c642b2d5`.
+- Notebook 07B: `601ad1f144927893`.

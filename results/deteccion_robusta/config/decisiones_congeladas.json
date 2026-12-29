@@ -1,0 +1,22 @@
+{
+  "run_id": "601ad1f144927893",
+  "model_hashes": {
+    "original": "913c955f822e1358dee5f7b8695bd4a481d800a4e65a837d8adab38c64c0dd34",
+    "robusto": "6a5970c20c52e0f18ec0ae67bfec0d128002ad55e7b0a4769993dde198c863d8"
+  },
+  "decision": {
+    "umbral_original": 0.4,
+    "umbral_robusto": 0.6,
+    "preferido": "robusto",
+    "umbral_robusto_factible": true,
+    "AP50_limpio_original": 0.945106422146,
+    "AP50_limpio_robusto": 0.945090076074,
+    "recall_limpio_original": 0.879746835443,
+    "recall_limpio_robusto": 0.898734177215,
+    "f1_mixto_val_original": 0.852764941377,
+    "f1_mixto_val_robusto": 0.87829032466,
+    "min_recall_limpio": 0.859746835443
+  },
+  "sha256": "e79b0c034087ea2c79b7ba8a81a0632fe34a20b73429975d7c567e72012d460b",
+  "fecha_utc": "2026-12-29T01:38:49.831455+00:00"
+}

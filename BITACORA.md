@@ -254,3 +254,60 @@ Los logits y los identificadores individuales
 permanecen en el almacenamiento experimental.
 
 Los notebooks 01 al 05 permanecen sin modificaciones.
+
+## Detección y entrenamiento robusto - 28/12/2026
+
+### Notebook 07
+
+- Implementación de YOLOv8n sobre GTSDB.
+- Particiones de 480, 120 y 300 escenas.
+- Detector de una clase.
+- Corrección de una anotación duplicada exacta.
+- Selección del umbral de confianza mediante validación.
+- Evaluación de robustez frente a cinco degradaciones.
+- Run ID: `aaa114b5c642b2d5`.
+
+### Notebook 07B
+
+- Ajuste fino del detector mediante degradaciones.
+- Entrenamiento con 960 imágenes, incluyendo aumentación.
+- Validación interna con 240 imágenes.
+- GPU Tesla T4.
+- 16 épocas ejecutadas.
+- Mejor época: 8.
+- Tiempo de entrenamiento: aproximadamente 13,15 minutos.
+- Run ID: `601ad1f144927893`.
+
+### Resultados experimentales
+
+- AP50 degradado medio: 85,24 % a 89,74 %.
+- Recall degradado medio: 77,65 % a 84,62 %.
+- F1 mixto: 86,79 % a 90,37 %.
+- AP50 severo medio: 74,01 % a 83,21 %.
+- Recall severo medio: 65,15 % a 76,12 %.
+- Mejora del AP50 en movimiento severo: 30,61 pp.
+- Mejora del AP50 en ruido severo: 13,92 pp.
+
+### Decisión experimental
+
+YOLOv8n robusto fue seleccionado mediante validación,
+con umbral de confianza de 0,60.
+
+El checkpoint original se conservó sin modificaciones.
+
+### Consolidación de evidencias
+
+- Detector original: 42 archivos experimentales verificados.
+- Detector robusto: 60 archivos experimentales verificados.
+- Inventarios originales conservados.
+- Total de evidencias verificadas: 102.
+- Errores de integridad: 0.
+
+Los checkpoints y las predicciones individuales
+permanecen en Google Drive.
+
+### Siguiente actividad
+
+Exportación ONNX, cuantización de clasificadores,
+verificación de equivalencia y comparación de latencia
+y tamaño de los modelos candidatos.

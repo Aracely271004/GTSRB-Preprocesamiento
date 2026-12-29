@@ -1,0 +1,17 @@
+{
+  "run_id": "aaa114b5c642b2d5",
+  "modelo": "YOLOv8n",
+  "checkpoint": "unidad_03/experimentos/05_deteccion/aaa114b5c642b2d5/checkpoints/yolov8n_gtsdb_best.pt",
+  "sha256": "913c955f822e1358dee5f7b8695bd4a481d800a4e65a837d8adab38c64c0dd34",
+  "clase": {
+    "0": "traffic_sign"
+  },
+  "imgsz": 640,
+  "conf_detector": 0.4,
+  "nms_iou": 0.7,
+  "max_det": 300,
+  "coordenadas": "xyxy en imagen original",
+  "precision_evaluacion": "FP32",
+  "siguiente_etapa": "ROI con margen 10%, resize proporcional 48x48, padding replicado y normalizacion RGB del clasificador GTSRB",
+  "advertencia": "Detector experimental de una clase. No equivale a reconocimiento ni garantiza seguridad vial."
+}
