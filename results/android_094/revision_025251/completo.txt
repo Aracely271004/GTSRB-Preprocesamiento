@@ -1,0 +1,56 @@
+c7f28aeda6d5a250d681473ffae7d4ec2660815e204e669feb0361cf442f5a57 alerts.txt
+68af9644725905fdb39215d72bb6b1cee498e96ea6215663194ef09c8c78806f ejecucion.log
+d8a8f0d2f320455424289caa58c7069fce6c8e08cf785d82c75af6ff183c9187 final.png
+6d8dae7fe4587c26087bc3f3397d634cbe5338cb11898021755657c0f7804886 inicio.png
+controles 57 2026-12-29 02:52:51-05:00 2026-12-29 02:55:01-05:00 intervalo máximo s 4.0
+SHA256 suplemento 18d238e11ccfe647078d5ea14d03a501ba1d06ae070a9dc4030e22f1bc356605
+Counter({'inferencia_ms': 296, 'confirmada': 18, 'solicitud': 16, 'speak': 16, 'inicio_tts': 16, 'descartada': 15, 'fin_tts': 15, 'fin': 15, 'reconocimiento': 2, 'sonido': 2, 'sesion': 1, 'voz': 1, 'cancelacion': 1, 'cancelada': 1}) Counter({1: 214, 0: 44, 2: 36, 3: 2})
+intervalo entre cuadros extremos, s 125.178
+39 244 0.6770019577425033 0.9971420252932915
+abstencion 38 0.2449323800150205 0.647409530648084
+33 8 0.6770037064557216 0.9920186273240345
+41 1 0.6747357451560518 0.6747357451560518
+13 1 0.8705032083372682 0.8705032083372682
+delay_ms 16 730 871.5 1426
+wait_ms 16 0 0.0 457
+desde_solicitud_ms 16 8 19.0 327
+mensajes Counter({'Posible paso obligatorio por la izquierda.': 16}) sin_fin_tts {'track63-16'}
+pista clase delay_ms espera_ms id inicio_ms fin_ms puntuaciones_del_cuadro_de_confirmacion
+3 39 delay_ms=930 wait_ms=1 track3-1 740907777 740911311 ['0.9715981677559592']
+4 39 delay_ms=1259 wait_ms=0 track4-2 740928227 740931679 ['0.9817085130783147']
+5 39 delay_ms=786 wait_ms=0 track5-3 740932418 740935627 ['0.9895798929110924']
+15 39 delay_ms=801 wait_ms=0 track15-4 740949442 740952884 ['0.9939651589392589']
+18 39 delay_ms=730 wait_ms=1 track18-5 740954271 740957479 ['0.9879369009025364']
+24 39 delay_ms=797 wait_ms=0 track24-6 740959855 740963038 ['0.997118452023422']
+33 39 delay_ms=899 wait_ms=0 track33-7 740967670 740971113 ['0.9907665902462464']
+31 null delay_ms=1440 - None None None ['0.27932061238979994']
+35 39 delay_ms=880 wait_ms=1 track35-8 740975824 740979270 ['0.9800417345917422']
+36 null delay_ms=1406 - None None None ['0.35282522839863467']
+38 39 delay_ms=1231 wait_ms=0 track38-9 740982284 740985766 ['0.9912786476509335']
+44 39 delay_ms=890 wait_ms=0 track44-10 740987614 740990802 ['0.9886768511119328']
+45 39 delay_ms=886 wait_ms=1 track45-11 740994099 740997540 ['0.9903447902432102']
+46 39 delay_ms=1426 wait_ms=457 track46-12 740997618 741000831 ['0.9878781867006268']
+51 39 delay_ms=761 wait_ms=1 track51-13 741003050 741006255 ['0.9916693789610049']
+59 39 delay_ms=791 wait_ms=1 track59-14 741010252 741013711 ['0.9846576331824186']
+61 39 delay_ms=863 wait_ms=0 track61-15 741018047 741021489 ['0.9908733921050339']
+63 39 delay_ms=793 wait_ms=0 track63-16 741022338 None ['0.9771809942445036']
+740897708 reconocimiento true
+740905087 sonido true
+740908024 descartada repetida track=3
+740928551 descartada repetida track=4
+740932769 descartada repetida track=5
+740954713 descartada repetida track=18
+740968181 descartada repetida track=33
+740969857 descartada ausente Alert(track=31, category=null, first=740966158, confirmed=740967598)
+740976289 descartada repetida track=35
+740979032 descartada ausente Alert(track=36, category=null, first=740976289, confirmed=740977695)
+740982740 descartada repetida track=38
+740987967 descartada repetida track=44
+740997619 descartada repetida track=46
+741003563 descartada repetida track=51
+741010745 descartada repetida track=59
+741018496 descartada repetida track=61
+741022653 descartada repetida track=63
+741024603 cancelada reconocimiento Alert(track=63, category=39, first=741021455, confirmed=741022248)
+741024603 reconocimiento false
+741036706 sonido false

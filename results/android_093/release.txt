@@ -1,0 +1,3 @@
+Active Camera Clients:
+[]
+Allowed user IDs: 0

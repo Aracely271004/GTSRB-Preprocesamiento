@@ -1,0 +1,6 @@
+content-desc="VíaSegura AI"
+content-desc="Fotografías y diagnóstico"
+content-desc="Vista previa"
+content-desc="29.8 FPS vista · — inf/s · — ms"
+content-desc="Iniciar reconocimiento"
+content-desc="Prototipo experimental de asistencia visual. No sustituye la atención del conductor."

@@ -1,0 +1,12 @@
+740170183 inferencia_ms=294.740846 cajas=0 decisiones=[]
+740170640 inferencia_ms=414.764539 cajas=0 decisiones=[]
+740171076 inferencia_ms=433.998422 cajas=1 decisiones=[abstencion:0.3796819761469863]
+740171505 reconocimiento false
+740173735 sonido false
+740174656 sonido false
+740503710 sesion config=AlertConfig(confirmationMs=450, unknownMs=1200, minimumFrames=3, gapMs=1400, expiryMs=4000, repeatMs=20000, genericCooldownMs=30000, minOverlap=0.25, priorities={warning=4, priority=3, restriction=2, mandatory=1, unknown=0})
+740504158 voz motor=com.google.android.tts nombre=es-ES-language locale=es_ES red=false features=[networkTimeoutMs, legacySetLanguageVoice, networkRetriesCount]
+740524680 sonido true
+740525760 speak prueba-1 Prueba de voz local. Posible señal de alto.
+740525926 inicio_tts prueba-1 desde_solicitud_ms=166
+740529525 fin_tts prueba-1

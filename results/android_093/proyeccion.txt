@@ -1,0 +1,8 @@
+00041_una_senal.png 1080 1343 38 True 0.8978
+00041_una_senal.png 1267 964 38 True 0.8978
+00054_original.png 1080 1343 27 False 0.8468
+00054_original.png 1080 1343 0 False 0.7503
+00054_original.png 1080 1343 38 True 0.8008
+00054_original.png 1267 964 27 True 0.8468
+00054_original.png 1267 964 0 True 0.7503
+00054_original.png 1267 964 38 True 0.8008

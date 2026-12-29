@@ -1,0 +1,24 @@
+741019019 inferencia_ms=489.674846 cajas=1 decisiones=[39:0.9849218127560827]
+741019419 inferencia_ms=390.978846 cajas=1 decisiones=[39:0.9918272633116102]
+741019857 inferencia_ms=438.485345 cajas=1 decisiones=[39:0.9901486242436672]
+741020300 inferencia_ms=410.229153 cajas=1 decisiones=[39:0.9692956463246677]
+741020793 inferencia_ms=457.237769 cajas=1 decisiones=[39:0.9871562998075949]
+741021455 inferencia_ms=637.9705 cajas=3 decisiones=[abstencion:0.4969624396652686, 39:0.9875582965803243, 33:0.9892346195721176]
+741021489 fin_tts track61-15
+741021489 fin Alert(track=61, category=39, first=741017097, confirmed=741017960)
+741021849 inferencia_ms=347.039076 cajas=1 decisiones=[39:0.9854088596112077]
+741022248 inferencia_ms=387.497154 cajas=1 decisiones=[39:0.9771809942445036]
+741022248 confirmada delay_ms=793 Alert(track=63, category=39, first=741021455, confirmed=741022248)
+741022249 solicitud wait_ms=0 Alert(track=63, category=39, first=741021455, confirmed=741022248)
+741022314 speak track63-16 Posible paso obligatorio por la izquierda.
+741022338 inicio_tts track63-16 desde_solicitud_ms=24
+741022653 inferencia_ms=404.448962 cajas=1 decisiones=[39:0.9763394775814408]
+741022653 descartada repetida track=63
+741023212 inferencia_ms=517.288615 cajas=1 decisiones=[39:0.9853748254111657]
+741023589 inferencia_ms=376.798269 cajas=1 decisiones=[39:0.9833224959689277]
+741023990 inferencia_ms=373.176038 cajas=1 decisiones=[39:0.9028559074505718]
+741024327 inferencia_ms=312.260038 cajas=0 decisiones=[]
+741024600 cancelacion track63-16 reconocimiento
+741024603 cancelada reconocimiento Alert(track=63, category=39, first=741021455, confirmed=741022248)
+741024603 reconocimiento false
+741036706 sonido false

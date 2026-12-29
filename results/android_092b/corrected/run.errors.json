@@ -1,0 +1,82 @@
+{
+  "limits": {
+    "px": 0.002,
+    "confidence": 1e-06,
+    "roi_px": 0,
+    "crop_mismatch": 0,
+    "input48_mismatch": 0,
+    "logits": 0.005,
+    "probabilities": 1e-05,
+    "score": 1e-05,
+    "class_mismatch": 0,
+    "decision_mismatch": 0
+  },
+  "scenes": {
+    "00041_una_senal.png": {
+      "count": 1,
+      "comparisons": [
+        {
+          "px": 2.2460937543655746e-05,
+          "confidence": 1.0199432376456485e-07,
+          "roi_px": 0,
+          "crop_mismatch": 0,
+          "input48_mismatch": 0,
+          "logits": 3.9758300776071565e-06,
+          "probabilities": 3.709285493775499e-11,
+          "score": 4.195110925309109e-11,
+          "class_mismatch": 0,
+          "decision_mismatch": 0
+        }
+      ]
+    },
+    "00054_movimiento_severo.png": {
+      "count": 0,
+      "comparisons": []
+    },
+    "00054_original.png": {
+      "count": 3,
+      "comparisons": [
+        {
+          "px": 4.843750002692104e-05,
+          "confidence": 6.842041044841096e-09,
+          "roi_px": 0,
+          "crop_mismatch": 0,
+          "input48_mismatch": 0,
+          "logits": 4.133056641819621e-06,
+          "probabilities": 6.88217038913308e-10,
+          "score": 7.063328810730241e-10,
+          "class_mismatch": 0,
+          "decision_mismatch": 0
+        },
+        {
+          "px": 2.382812499490683e-05,
+          "confidence": 1.2009658811873436e-07,
+          "roi_px": 0,
+          "crop_mismatch": 0,
+          "input48_mismatch": 0,
+          "logits": 3.7863769541957026e-06,
+          "probabilities": 7.652064093477406e-09,
+          "score": 8.532329398569516e-09,
+          "class_mismatch": 0,
+          "decision_mismatch": 0
+        },
+        {
+          "px": 5.828125000562068e-05,
+          "confidence": 2.70605468699614e-07,
+          "roi_px": 0,
+          "crop_mismatch": 0,
+          "input48_mismatch": 0,
+          "logits": 3.974853516552912e-06,
+          "probabilities": 6.073576581580977e-13,
+          "score": 1.2634338020234281e-12,
+          "class_mismatch": 0,
+          "decision_mismatch": 0
+        }
+      ]
+    },
+    "00331_sin_anotaciones.png": {
+      "count": 0,
+      "comparisons": []
+    }
+  }
+}

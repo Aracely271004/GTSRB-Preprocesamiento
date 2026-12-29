@@ -1,0 +1,8 @@
+Stopping: pe.edu.unsaac.viasegura_ai
+Starting: Intent { cmp=pe.edu.unsaac.viasegura_ai/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pe.edu.unsaac.viasegura_ai/.MainActivity
+TotalTime: 2666
+WaitTime: 2670
+Complete

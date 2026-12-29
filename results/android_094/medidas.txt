@@ -1,0 +1,4 @@
+Inferencias: 135
+Media, mediana, máximo (ms): 344.01234877037035 325.151115 610.675
+Cajas aceptadas: 15 abstenciones: 19
+TTS pendientes o interrumpidas: []

@@ -1,0 +1,4 @@
+id,confirmacion_ms,cola_ms,speak_a_onStart_ms,observacion_a_onStart_ms,onStart_a_onDone_ms,mensaje
+prueba-1,,,211,,3608,Prueba de voz local. Posible señal de alto.
+track5-2,745,1,134,944,3466,Posible paso obligatorio por la izquierda.
+track8-3,1212,0,138,1414,3662,Posible señal de tránsito no identificada.
