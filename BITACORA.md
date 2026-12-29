@@ -366,3 +366,222 @@ y paridad ONNX.
 
 La siguiente etapa corresponde al desarrollo
 del prototipo móvil offline mediante Flutter.
+
+### Fase 09 · Inferencia Android experimental
+
+Base 51cb2cb, rama feature/prototipo-movil. Run 373fa3982b8b8aea,
+8/8 hashes verificados. Flutter analyze limpio, flutter test 1/1, APK debug
+arm64 instalado en Z2465N. Diagnóstico nativo en el teléfono con ORT CPU
+1.22.0 y OpenCV 4.11.0 como dependencia de imagen. Geometría 12/12,
+tres cajas, máximo absoluto conjunto de cajas y confianza 6.1035156e-5,
+salida cruda 0.0043945312 (informativa), logits 3.8146973e-6.
+Clase 0 en ambos ejemplos con 0.9961719153410254 y 0.9990054654171564,
+ambos aceptados. Abstención comprobada con logits uniformes artificiales.
+Pendientes foto local desde selector, modo avión y validación externa.
+
+### Fase 09.2 · Validación de PNG en Z2465N
+
+27 archivos verificados por SHA-256. El control Python 00054 indica tres
+cajas y errores cero respecto al histórico. Corrección Kotlin del margen
+flotante antes de floor/ceil. ORT 1.22.0 CPU, OpenCV Android 4.11.0.
+Primera medición opencv411, contraste opencv510 y repetición normal
+con la versión 4.11.0. Con 5.1.0 se observaron diferencias de hasta
+0.09048 px y dos recortes distintos. Se conserva 4.11.0.
+APK debug compilado e instalado, flutter analyze limpio y flutter test 1/1.
+La corrida normal tardó 637.91 ms en inicializar sesiones. Las 120 muestras
+reprodujeron conteos, clases y decisiones. Tres ROI ampliadas incumplen
+paridad de logits. Comprobación sin red completada en la entrada siguiente.
+
+### 09.2 · Revisión del lote offline del 29 de diciembre de 2026
+
+El intento 01:23:34 se detuvo con red 183 activa. El lote
+results/android_092/offline-20261229-012455-L81s registró arranque COLD
+y 22 controles entre 01:24:55 y 01:25:48 (-05:00). En todos, modo avión
+activo, Wi-Fi deshabilitado y red predeterminada ausente. Intervalo máximo
+8 s. Las capturas inicio e informe y el XML corroboran el diagnóstico.
+La dirección 127.0.0.1 del servicio debug es local.
+
+anterior.json y normal.json tienen el mismo SHA-256. Se cotejaron las
+120 listas de cajas completas por escena e iteración, incluidos hashes RGB,
+logits y decisiones, con igualdad exacta. Se recalcularon las 20 filas
+por corrida desde JSON y se verificaron ambos CSV. Inicialización normal
+637,91 ms y offline 586,35 ms. Se conserva la limitación frente a Python.
+
+### 09.2B · 29 de diciembre de 2026 · Paridad numérica
+
+Python OpenCV 5.1.0 y Android 4.11.0. Se instrumentaron bajo el extra
+debug probe los recortes RGB, resize sin bordes, padding y tensores.
+La discrepancia se observó primero en INTER_CUBIC sobre uint8. En Python
+sin IPP se reprodujeron las ampliaciones Android salvo un componente.
+Con IPP se reprodujeron las referencias. Se desconoce el backend original.
+En ruido sintético 13×17, centros de medio píxel y redondeo al entero más
+cercano dieron cero diferencias; truncar dio 1106 y alinear esquinas 2253.
+Los bordes sintéticos dieron valores fuera de 0–255 antes de saturar.
+La evidencia localiza el error en la ruta de interpolación de 8 bits,
+sin aislar una instrucción CPU concreta.
+
+Tras ampliar en FP32 se obtuvo igualdad de tensores y paridad de salidas
+en corrected y repeat. Detector idéntico en cajas y confianza. El control
+sintético INTER_AREA 96×72 pasó en el dispositivo. La ROI real 48×45
+mantiene tamaño. La media integrada pasó de 304,12 ms en baseline a
+310,35 y 307,92 ms; postproceso de 3,39 a 3,44 y 3,49 ms. La variación
+del detector también contribuye. Faltan corridas intercaladas con control
+térmico para estimar el coste causal. APK debug instalado, análisis limpio,
+prueba Flutter 1/1. Evidencias en results/android_092b. La prueba en modo
+avión de 09.2 corresponde al APK anterior.
+
+### 09.3 · Cámara trasera · Z2465N · Android 16
+
+APK debug ARM64 instalado. Se corrigió el fallo UnsatisfiedLinkError del
+primer inicio cargando OpenCV antes de construir Mat. Tras la corrección
+hubo 48 ventanas activas (94,736 s entre primer y último cierre) con dos
+rotaciones por ADB, vertical a horizontal y vuelta a la orientación original.
+Media de ventanas 27,08 FPS de vista, 2,70 inferencias/s y 358,93 ms de
+procesamiento. Mediana de latencias medias 311,80 ms y máximo 1007,80 ms.
+Se observó variabilidad. La prueba breve no mide estabilidad térmica prolongada.
+Se comprobó Detener y ausencia de clientes activos al pasar al diagnóstico.
+Solicitud Android observada y permiso concedido. Rechazo y ajustes se
+ejercitaron con mocks de Flutter. Análisis limpio, tres pruebas aprobadas.
+
+Fotos: 120 mediciones, 1/0/3/0 cajas en orden alfabético y cuatro tensores
+conformes. Error máximo de logits 4,134e-6 y de probabilidades 7,653e-9.
+En la proyección de fotos de referencia, IoU máxima con anotación por caja
+entre 0,7503 y 0,8978. Dos cajas quedan fuera del recorte vertical centrado.
+Esta prueba matemática no comprueba físicamente la transformación del sensor.
+La vista en vivo inspeccionada indicó sin detecciones. Falta verificar
+señales visibles en vivo, abstención real y funcionamiento offline del APK
+nuevo. El script se detuvo con red activa como se esperaba. Evidencias
+separadas en results/android_093. Sin cambios a modelos ni calibración.
+
+### Cierre 09.3 · Segunda sesión sin red y contraste
+
+Se conservaron ambos subdirectorios de pruebas completadas y la interrupción
+inicial con red activa. El análisis de solo lectura se reproduce con
+`python3 results/android_094/cierre.py`. Los registros originales conservan
+sus fechas y rutas. No se dispone de muestreo de red equivalente para la
+sesión normal. El prototipo registró estas medias de ventanas activas:
+
+| Sesión | Ventanas | Sin inferencias | FPS vista | inf/s | Media ms con actividad | Mediana ms | Media fotos ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Normal | 48 | 0 | 27,08 | 2,70 | 358,93 | 311,80 | 370,55 |
+| Offline 01:59 | 30 | 2 | 29,37 | 3,00 | 286,93 | 280,35 | 353,33 |
+| Offline 02:15 | 30 | 1 | 29,63 | 3,10 | 294,19 | 291,56 | 352,38 |
+
+Cada control de red registró modo avión activo, Wi-Fi desactivado y ausencia
+de red predeterminada, 71/71 y 47/47 respectivamente. Son observaciones
+periódicas. Los conteos de cámara corresponden al intervalo extraído por
+el script, que puede incluir solo el comienzo de una sesión más larga.
+El segundo lote tuvo 29 ventanas con inferencia de 30 activas, frente a
+28/30 en el primero. Las sesiones finalizaron; la duración, temperatura,
+orientación y contenido de escena no están igualados entre condiciones.
+La latencia es una media de promedios por ventana, sin los ceros de ventanas
+sin inferencia. No puede atribuirse una mejora de velocidad a la desconexión.
+
+Los JSON de fotos sí permiten comparar predicciones. Se verificó igualdad
+exacta de las listas completas de cajas en 120 pares por lote frente al
+normal. En 00041 aparece clase 38 (paso por derecha, p=0,999733).
+En 00054 original aparecen 27 (peatones, 0,999582), 0 (20 km/h, 0,956709)
+y 38 (paso por derecha, 0,999996). Las cuatro ROI fueron aceptadas en
+cada repetición. Movimiento severo y la escena sin anotaciones dieron
+cero cajas. En cada lote hubo 120 aceptaciones, cero abstenciones y 60
+ejecuciones sin clasificar. Los CSV en vivo de 09.3 carecen de predicciones,
+así que no acreditan clases, abstenciones ni ajuste visual del overlay.
+
+### 09.4 · Voz local y política temporal
+
+Se mantuvieron detector, clasificador, geometría, bicúbica FP32, umbrales y
+temperatura. Se añadió una política Kotlin y un adaptador de síntesis Android
+controlado desde Flutter. APK debug ARM64 instalado por ADB en Z2465N.
+Análisis limpio, tres pruebas Flutter y 19 pruebas JVM aprobadas. Hubo un
+primer fallo de memoria en Gradle. La prueba aislada con un trabajador y
+compilación Kotlin en proceso pasó. Se repitió la compilación del APK
+en serie tras un problema de metadatos de Gradle.
+
+En cámara 09.4 se registraron 135 inferencias, media 344,01 ms y mediana
+325,15 ms. Quince cajas aceptadas y 19 abstenciones son observaciones por
+cuadro. La pista 5 mantuvo clase 39 con puntuaciones 0,996933, 0,975781 y
+0,993230. La pista 8 produjo solo el aviso genérico tras abstenciones
+0,635083, 0,539539, 0,568730 y 0,524093. Se comprobó el paso de estados
+en cámara, sin anotación física del encuadre. No se acreditan clase correcta,
+alineación visual ni audición. Las decisiones de descarte con etiquetas
+SYNTHETIC son pruebas JVM, no sucesos de conducción.
+
+| Evento | Confirmación ms | Cola ms | speak a onStart ms | Primera observación a onStart ms |
+|---|---:|---:|---:|---:|
+| Prueba manual | — | — | 211 | — |
+| Clase 39 | 745 | 1 | 134 | 944 |
+| Genérica | 1212 | 0 | 138 | 1414 |
+
+Los tiempos son monotónicos, en ms. Confirmación empieza al terminar la
+primera inferencia de la pista. Cola termina cuando se elige la alerta.
+La preparación y verificación del motor ocurren antes de speak. El callback
+se procesa en el hilo principal; no mide la salida acústica. Hubo inicio y
+fin del motor en los tres casos, sin solapamiento. Tras reinstalar el APK
+final se repitió la prueba manual con 166 ms hasta el callback y 3599 ms
+hasta fin desde el inicio. Motor com.google.android.tts, es-ES-language,
+red=false. No se midió tráfico del motor ni hubo verificación auditiva por
+un observador. El script detuvo el intento conectado. Queda pendiente la
+prueba en modo avión para voz y el contraste visual de campo en interiores.
+
+Datos y procedimientos en results/android_094. Mantener separados el
+diagnóstico sintético, los callbacks físicos y la observación humana.
+
+### 09.4 · Auditoría de voz offline · 29/12/2026, 02:52:51 −05:00
+
+Se conservaron los cuatro archivos originales. El control awk dio salida 1:
+el reconocimiento empezó 7379 ms antes del sonido, sin fin de la prueba
+manual previo al inicio. La copia de la laptop terminó durante la locución 15.
+Por USB se verificó identidad byte a byte del prefijo y se guardó la
+continuación hasta silenciar en results/android_094/revision_025251.
+La alerta 15 terminó; la 16 fue cancelada al detener. Hay 15 fines del
+motor, sin solapamiento observado, y 57/57 controles de red compatibles
+con aislamiento. El usuario confirmó que oyó claramente el aviso de clase
+39; no identificó el número de pista ni aportó anotación visual sincronizada.
+El lote completo contiene 254 aceptaciones y 38 abstenciones. Las dos pistas
+genéricas confirmadas desaparecieron antes de salir de cola. Se registraron
+13 supresiones de repetición. El resultado funcional de voz offline cuenta
+con confirmación humana y trazas. La validación automática de la secuencia
+manual sigue pendiente. Véase el informe de revisión y completo.txt.
+
+### Estado final del prototipo móvil
+
+VíaSegura AI se entrega como prototipo académico funcional experimental
+para Android, con detección YOLOv8n, clasificación ResNet18 mediante ONNX,
+reconocimiento por cámara, análisis de fotografías y asistencia auditiva local.
+
+#### Verificaciones finales
+
+- Flutter analyze: sin incidencias.
+- Flutter test: 3/3 pruebas aprobadas.
+- Pruebas unitarias Android: BUILD SUCCESSFUL.
+- APK debug: versión 1.0.0+1.
+- Paquete: pe.edu.unsaac.viasegura_ai.
+- Tamaño del APK: 296632242 bytes.
+- Integridad y firma del APK verificadas.
+- Modelos ONNX contrastados con los recursos integrados en el APK.
+
+#### Segunda prueba offline
+
+- 59/59 controles compatibles con aislamiento de red.
+- 162 inferencias.
+- 127 cajas aceptadas y 12 abstenciones.
+- 13 síntesis solicitadas, iniciadas y finalizadas.
+- Latencia media: 722,39 ms.
+- Latencia mediana: 740,03 ms.
+- Latencia máxima: 938,30 ms.
+
+El protocolo automático quedó incompleto por una omisión manual
+del paso Detener. No se confirmó un fallo del botón.
+
+#### Limitaciones y trabajo futuro
+
+- Optimizar la latencia de inferencia.
+- Evaluar la fragmentación del seguimiento espacial.
+- Reducir posibles repeticiones entre pistas.
+- Validar la correspondencia entre predicciones y señales físicas.
+- Completar el protocolo automatizado de cierre offline.
+- Verificar la compilación desde una copia limpia.
+- Revisar las licencias de distribución de modelos y dependencias.
+
+El prototipo no constituye un sistema certificado de seguridad vial
+ni sustituye la atención del conductor.

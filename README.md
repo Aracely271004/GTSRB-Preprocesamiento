@@ -701,3 +701,273 @@ en Android, detección perfecta o seguridad vial.
 
 Se requiere evaluar el sistema integrado y realizar
 una validación externa con señalización peruana.
+
+### Fase 09 · Diagnóstico Android
+
+Desde `mobile/viasegura_ai`, ejecutar con Python 3.10+ y el paquete descomprimido:
+
+```bash
+python3 tool/importar.py ../../../artefactos_movil/373fa3982b8b8aea
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --debug --target-platform android-arm64
+adb -d install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+El importador contrasta ocho SHA-256 con el inventario local y extrae los tensores
+FP32 del NPZ para Android. Los assets se generan localmente y se incluyen en el APK.
+Flutter 3.50.1 y Dart 3.14.0 usan MethodChannel para ejecutar Kotlin en un hilo
+de trabajo con ONNX Runtime Android 1.22.0 CPU y OpenCV 4.11.0.
+
+En el teléfono, pulsar «Verificar paridad» y consultar `adb logcat -s ViaSegura`.
+Se comparan coordenadas a 0,002 px, confianza del detector a 1e-6 y probabilidades
+a 1e-5 como criterios locales de diagnóstico. Los logits usan la tolerancia del paquete.
+«Elegir imagen» procesa una foto local. La ROI usa piso y techo para cubrir la caja
+continua y redondea el margen por eje al par. Los vectores empiezan en tensores
+preprocesados, por lo que la equivalencia desde fotografías requiere otra prueba.
+
+Para automatizar la misma prueba en debug, iniciar con
+`adb -d shell am start -S -n pe.edu.unsaac.viasegura_ai/.MainActivity --ez smoke true`
+y leer el informe tras finalizar con
+`adb -d shell run-as pe.edu.unsaac.viasegura_ai cat files/paridad.txt`.
+
+### Fase 09.2 · Lote Android experimental
+
+Usar APK debug arm64 y ADB USB. Desde la raíz, definir FIX con la ruta
+externa de fixtures_android y ejecutar con Bash y Python 3 con Pillow:
+
+```bash
+app=pe.edu.unsaac.viasegura_ai
+for f in "$FIX"/imagenes/*.png; do
+  adb shell -T run-as "$app" sh -c "'cat > files/$(basename "$f")'" < "$f"
+done
+adb shell am start -S -n "$app/.MainActivity" --ez fixtures true
+# Esperar a que cambie la fecha de files/run.json antes de extraer.
+adb exec-out run-as "$app" cat files/run.json > normal.json
+python mobile/viasegura_ai/tool/comparar.py "$FIX" normal.json
+```
+
+Tres calentamientos y 30 muestras por PNG en orden alfabético. Tiempo
+monotónico en ms desde decodificación hasta decisión, excluye lectura del
+archivo y dibujo. pre incluye RGB y letterbox, det y cls incluyen creación
+de tensores ORT y lectura de salidas, post incluye NMS, ROI, hashes RGB,
+normalización y calibración. cls suma todas las ROI y vale cero sin cajas.
+P50 mediana y P95 rango 29 de 30. Inicialización de sesiones aparte.
+
+La ejecución normal en Z2465N (OpenCV Android 4.11.0) produjo 1 caja en
+00041, 3 en 00054 original y cero en movimiento severo y 00331.
+Máximos en las 30 repeticiones por escena frente a Python:
+0.00005829 px (límite 0.002), confianza 2.707e-7 (1e-6),
+logits 0.0219191 (0.005) y probabilidades 0.00029774 (1e-5).
+Los cuatro recortes coinciden por SHA-256 RGB. Solo uno coincide tras
+redimensionar a 48. Las tres ampliaciones cúbicas requieren diagnóstico.
+Las cuatro clasificaciones fueron aceptadas. Sin cajas no se ejecuta
+clasificación. Estas imágenes conocidas de GTSDB no acreditan seguridad vial.
+Ver results/android_092 para muestras JSON, tiempos CSV y errores por ROI.
+
+#### Ejecución sin red · Z2465N
+
+[Informe visual](results/android_092/offline-20261229-012455-L81s/informe.png) ·
+[Registro](results/android_092/offline-20261229-012455-L81s/ejecucion.log) ·
+[Datos offline](results/android_092/offline-20261229-012455-L81s/offline.json) ·
+[Etapas offline](results/android_092/offline-20261229-012455-L81s/offline.csv) ·
+[Etapas normales](results/android_092/normal.csv).
+
+Las 22 consultas ADB observaron modo avión activo, Wi-Fi apagado y ausencia
+de red predeterminada. La verificación fue periódica, con intervalos de
+hasta 8 s. La app inicializó los modelos desde un arranque en frío y procesó
+los cuatro PNG locales. Las 120 salidas coincidieron exactamente con la
+corrida normal, incluidas las 120 clasificaciones aceptadas sobre 60 fotos
+con detecciones. Las otras 60 ejecuciones terminaron sin cajas.
+
+| Latencia integrada en ms | Media normal | Media offline | P50 normal | P50 offline | P95 normal | P95 offline |
+|---|---:|---:|---:|---:|---:|---:|
+| Una señal | 314,88 | 309,01 | 311,27 | 305,16 | 349,28 | 312,47 |
+| Movimiento severo | 251,31 | 252,62 | 250,37 | 252,08 | 258,10 | 256,24 |
+| Original 00054 | 424,98 | 415,68 | 422,37 | 416,58 | 453,72 | 424,00 |
+| Sin anotaciones | 260,82 | 262,92 | 261,49 | 264,05 | 263,68 | 270,34 |
+| 120 muestras por condición | 313,00 | 310,06 | 285,53 | 287,74 | 431,67 | 417,86 |
+
+Percentiles globales calculados agrupando las muestras individuales.
+La diferencia media de −0,94 % es descriptiva. Una corrida por condición
+no permite atribuir el cambio de rendimiento al modo avión.
+
+### 09.2B · Paridad del clasificador en Android
+
+La corrección sustituye la ampliación bicúbica RGB8 directa por INTER_CUBIC
+sobre FP32 en escala 0–255 y conversión saturada a RGB8 al final del resize.
+Se aplica solo al ampliar ROI. Se conservan normalización, pesos y criterios.
+Los resultados de 09.2 corresponden a la versión previa.
+
+Los cuatro recortes originales coincidieron byte a byte. Antes del padding
+las tres ampliaciones diferían en 296, 231 y 137 componentes por un nivel.
+Al replicar bordes pasaron a 307, 231 y 144. La normalización de los bytes
+Android tuvo error cero. Tras el cambio coinciden los cuatro RGB de 48×48
+y los cuatro tensores NCHW con las referencias Python.
+
+Dos lotes corregidos de 120 muestras reprodujeron clases, decisiones y
+cajas del detector. Máximos de logits 4,134e-6 y probabilidades 7,653e-9
+frente a límites 0,005 y 1e-5. La comprobación cubre cuatro escenas conocidas
+en un teléfono. Ver [metodología y reproducción](results/android_092b/README.md)
+y [latencias en ms](results/android_092b/performance.csv).
+
+### Fase 09.3 · Reconocimiento local con cámara trasera
+
+En Android, conceder cámara y pulsar **Iniciar reconocimiento**. Detener
+mantiene la vista previa. El icono de galería abre el selector y el
+diagnóstico al liberar la cámara. Verde indica aceptación y ámbar
+abstención. La cifra junto a una caja es la probabilidad máxima calibrada
+de la clase, incluso al abstenerse. Sin cajas no hay clasificación.
+Prototipo experimental en interiores o vehículo detenido. Se requiere
+atención del conductor y validación externa con señalización peruana.
+
+Flutter integra PreviewView de CameraX 1.6.2 como AndroidView. La vista y
+el análisis comparten ViewPort centrado. ImageProxy.toBitmap convierte
+YUV, se aplica cropRect, conversión RGB y giro de rotationDegrees. Las cajas
+flotantes invertidas se proyectan proporcionalmente desde la imagen
+orientada al área visible. Cada cambio de tamaño invalida respuestas en
+vuelo. El ejecutor serial comparte Vision con fotografías. KEEP_ONLY_LATEST
+y un indicador atómico descartan imágenes durante el trabajo. El recorrido
+de cámara no guarda fotografías.
+
+Las etiquetas en Signs.kt siguen los índices 0–42 contrastados con
+[la tabla GTSRB](https://huggingface.co/spaces/Manni-HUB-2/Traffic-Sign-Predictor/blob/main/app.py#L101).
+La traducción describe categorías alemanas. Evidencia en
+[results/android_093](results/android_093/). live.csv registra fecha en ms,
+generación, reconocimiento activo, FPS de vista estimados por timestamps
+distintos de TextureView por refresco, inferencias/s, ms medios desde
+conversión hasta decisión y dimensiones de vista. Ventanas de unos 2 s.
+La primera puede incluir carga de sesiones. La medición de vista no cuenta
+fotogramas presentados por el compositor físico.
+
+Prueba sin conexión desde la raíz con el APK debug instalado, los cuatro
+PNG privados de 09.2 y USB autorizado. Activar manualmente el modo avión,
+apagar Wi-Fi y mantener la pantalla desbloqueada. Ejecutar:
+
+```bash
+bash mobile/viasegura_ai/tool/offline_camera.sh
+```
+
+Pulsar Iniciar reconocimiento cuando lo indique el script y mantener la
+app en primer plano. Tras 30 ventanas, detener cuando lo solicite. Se
+reinicia el lote local de fotos. Esperar el mensaje de finalización antes de
+reconectar. El script muestrea la red. Contrastar después photos.json con
+tool/comparar.py de la app y el directorio externo fixtures_android.
+
+### 09.4 · Asistencia auditiva experimental en español
+
+En interiores y con el vehículo detenido, toca el altavoz de la pantalla
+principal. El sonido comienza desactivado. Con el reconocimiento detenido,
+**Probar voz** emite un ejemplo que comienza con «Prueba de voz local».
+Inicia el reconocimiento para habilitar los avisos por cámara. Detener,
+silenciar o salir de cámara cancela la síntesis y vacía la cola.
+El prototipo no sustituye la señalización física ni la atención del conductor.
+
+Se usa el motor TTS predeterminado de Android. Speech.kt selecciona solo
+voces españolas que declaran no requerir red, excluye voces marcadas como
+no instaladas, verifica la selección antes de cada solicitud y solicita
+síntesis integrada. No selecciona voces de red ni solicita descargar datos.
+Si falta una voz, hay un error o se superan 12 s por mensaje, se desactiva
+el audio y se informa en pantalla. Instalar previamente una voz española
+desde los ajustes de Android y volver a entrar en la cámara para reintentar.
+El motor reside en otro proceso. Su declaración de capacidad local se
+debe corroborar con el equipo aislado.
+
+#### Política de incertidumbre
+
+El detector conserva 0,60, la temperatura 1,4622 y la aceptación 0,67.
+Una caja aceptada puede producir una identificación tentativa equivocada.
+En una abstención solo se conserva para voz la categoría desconocida.
+Sin cajas se mantiene silencio y se eliminan las pendientes ausentes.
+La calibración carece de garantías para señales desconocidas o fuera
+de las 43 clases de GTSRB. Las fotos de diagnóstico no generan avisos.
+
+AlertPolicy.kt define el catálogo por índice y los parámetros experimentales
+de AlertConfig. El seguimiento asocia por mayor IoU desde 0,25, una caja
+por pista y cuadro. Se requieren tres cuadros seguidos y 450 ms de clase
+estable, o 1200 ms para el aviso genérico. Un cuadro ausente reinicia la
+confirmación y una separación mayor a 1400 ms pierde la identidad. Pueden
+confundirse objetos que se cruzan o señales que reaparecen tras una pérdida.
+La cola prioriza peligro (4), prioridad de paso (3), restricciones (2),
+obligación (1) y desconocidas (0), en orden de entrada dentro del grupo.
+La síntesis actual puede acabar mientras se descartan pendientes por pérdida,
+cambio o caducidad a los 4 s. Cada pista y clase espera 20 s para repetirse.
+El aviso genérico tiene además una pausa global de 30 s. Dos cajas separadas
+de la misma clase pueden anunciarse consecutivamente. Son hipótesis de diseño,
+sin validación como política de seguridad vial para carreteras interprovinciales.
+
+#### Repetición sin Internet
+
+Con el APK debug instalado, autorizar ADB por USB, comprobar previamente
+la voz, dejar el dispositivo desbloqueado, activar manualmente modo avión
+y apagar Wi-Fi y datos móviles. Desde la raíz ejecutar:
+
+```bash
+bash mobile/viasegura_ai/tool/offline_voice.sh
+```
+
+Mantener la cámara hacia material de ensayo sin información personal.
+El script registra capturas de cámara y estados de red, pide probar la voz,
+iniciar, detener y silenciar, y recoge la percepción del observador. Usa
+Bash, ADB y Python 3 local. Conservar USB y esperar a que termine antes
+de restablecer Internet. Ver [mediciones](results/android_094/device.csv).
+
+#### 09.4 · Resultado de voz en modo avión
+
+En la sesión de las 02:52:51 se registraron 57 controles sin red
+predeterminada y el observador confirmó haber oído claramente «Posible paso
+obligatorio por la izquierda». Se verificó que el registro privado continuaba
+después de la copia del script. Hubo 16 inicios de la clase 39, 15 finales y
+una cancelación al detener. Dos avisos genéricos se descartaron por ausencia.
+Quedan pendientes la correspondencia visual con la señal y el cierre
+automatizado de la prueba manual. [Auditoría](results/android_094/revision_025251/README.md).
+
+Para repetir el protocolo de voz mantén **detenido** el reconocimiento.
+Primero activa el sonido, pulsa **Probar voz** y espera **Prueba finalizada**.
+Solo entonces pulsa **Iniciar reconocimiento**. Al recibir el aviso en la
+terminal, pulsa **Detener** y luego **Silenciar** dentro de la espera del
+script. Responde a las dos preguntas antes de restablecer Internet.
+
+### Estado final del prototipo móvil
+
+VíaSegura AI se entrega como prototipo académico funcional experimental
+para Android, con detección YOLOv8n, clasificación ResNet18 mediante ONNX,
+reconocimiento por cámara, análisis de fotografías y asistencia auditiva local.
+
+#### Verificaciones finales
+
+- Flutter analyze: sin incidencias.
+- Flutter test: 3/3 pruebas aprobadas.
+- Pruebas unitarias Android: BUILD SUCCESSFUL.
+- APK debug: versión 1.0.0+1.
+- Paquete: pe.edu.unsaac.viasegura_ai.
+- Tamaño del APK: 296632242 bytes.
+- Integridad y firma del APK verificadas.
+- Modelos ONNX contrastados con los recursos integrados en el APK.
+
+#### Segunda prueba offline
+
+- 59/59 controles compatibles con aislamiento de red.
+- 162 inferencias.
+- 127 cajas aceptadas y 12 abstenciones.
+- 13 síntesis solicitadas, iniciadas y finalizadas.
+- Latencia media: 722,39 ms.
+- Latencia mediana: 740,03 ms.
+- Latencia máxima: 938,30 ms.
+
+El protocolo automático quedó incompleto por una omisión manual
+del paso Detener. No se confirmó un fallo del botón.
+
+#### Limitaciones y trabajo futuro
+
+- Optimizar la latencia de inferencia.
+- Evaluar la fragmentación del seguimiento espacial.
+- Reducir posibles repeticiones entre pistas.
+- Validar la correspondencia entre predicciones y señales físicas.
+- Completar el protocolo automatizado de cierre offline.
+- Verificar la compilación desde una copia limpia.
+- Revisar las licencias de distribución de modelos y dependencias.
+
+El prototipo no constituye un sistema certificado de seguridad vial
+ni sustituye la atención del conductor.
